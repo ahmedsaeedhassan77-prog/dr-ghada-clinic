@@ -1,0 +1,19 @@
+name: keep-supabase-awake
+
+# Supabase free projects pause after a week without activity.
+# This daily ping keeps the bookings database online.
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the bookings API
+        run: |
+          curl -sS -o /dev/null -w "status %{http_code}\n" \
+            "https://oaisfdgwrwyloewciuvc.supabase.co/rest/v1/bookings?select=id&limit=1" \
+            -H "apikey: sb_publishable_ZNulhXb4CqTaLxN2AQEC2Q_0YGGyPtA"

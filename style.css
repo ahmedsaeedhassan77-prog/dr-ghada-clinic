@@ -546,6 +546,47 @@ p { margin: 0; }
 }
 .form-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
 
+/* ---------- حقل التاريخ (يوم/شهر/سنة) ---------- */
+.date-field { position: relative; }
+.date-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 15px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink);
+  background: #fbfdfc;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: start;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.date-display svg { width: 20px; height: 20px; flex: none; color: var(--muted); }
+.date-display:hover { border-color: rgba(15, 118, 110, .45); }
+.date-display:focus-visible {
+  outline: none;
+  border-color: var(--teal);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, .13);
+}
+.field input.date-native {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.field-hint { font-size: 12px; color: var(--muted); margin: 0; }
+
 /* ---------- العربون ---------- */
 .deposit-box {
   margin: 0 0 18px;

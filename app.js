@@ -11,6 +11,8 @@
   var submitBtn = document.getElementById("submitBtn");
   var againBtn = document.getElementById("againBtn");
   var dateInput = document.getElementById("date");
+  var dateDisplay = document.getElementById("dateDisplay");
+  var dateText = document.getElementById("dateText");
   var timeInput = document.getElementById("time");
   var slotGrid = document.getElementById("slotGrid");
   var depositBox = document.getElementById("depositBox");
@@ -53,6 +55,27 @@
     } catch (e) {
       return value;
     }
+  }
+
+  /* التاريخ بيتعرض يوم/شهر/سنة (20/12/2026) بدل ترتيب المتصفح */
+  function prettyDate(value) {
+    if (!value) return "اختاري التاريخ";
+    var parts = String(value).split("-");
+    if (parts.length !== 3) return value;
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
+  }
+
+  function syncDateText() {
+    if (dateText) dateText.textContent = prettyDate(dateInput.value);
+  }
+
+  if (dateDisplay) {
+    dateDisplay.addEventListener("click", function () {
+      if (typeof dateInput.showPicker === "function") {
+        try { dateInput.showPicker(); return; } catch (e) { /* fall through */ }
+      }
+      dateInput.focus();
+    });
   }
 
   function showError(message) {
@@ -245,6 +268,7 @@
   }
 
   function onDateChange() {
+    syncDateText();
     if (dateInput.value === currentDate) return;
     currentDate = dateInput.value;
     selectedTime = "";
@@ -377,9 +401,11 @@
     form.hidden = false;
     dateInput.value = isoDate(today);
     onDateChange();
+    syncDateText();
     renderSlots();
   });
 
   /* ---------- boot ---------- */
+  syncDateText();
   renderSlots();
 })();

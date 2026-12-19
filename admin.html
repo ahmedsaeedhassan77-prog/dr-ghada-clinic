@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجوزات العيادة | د. غادة سيد صلاح</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f5f57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5f57'/%3E%3Cpath d='M16 24s-7-4.4-7-9.2A3.9 3.9 0 0 1 16 12a3.9 3.9 0 0 1 7 2.8C23 19.6 16 24 16 24z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+
+  <div class="admin-head">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20s-7-4.4-7-9.2A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.8C19 15.6 12 20 12 20z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>حجوزات العيادة</strong>
+        <span>د. غادة سيد صلاح</span>
+      </span>
+    </a>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost btn-sm" type="button" id="logoutBtn" hidden>خروج</button>
+  </div>
+
+  <!-- password gate -->
+  <div class="panel gate-card" id="gateCard">
+    <h3>دخول العيادة</h3>
+    <p style="margin-top:-6px">اكتبي باسورد لوحة الحجوزات.</p>
+    <div class="form-error" id="gateError" role="alert"></div>
+    <form id="gateForm">
+      <div class="field">
+        <label for="password">الباسورد</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="gateBtn">دخول</button>
+    </form>
+  </div>
+
+  <!-- bookings -->
+  <div id="listCard" hidden>
+    <div class="admin-toolbar">
+      <span class="pill new" id="newCount">جديد: 0</span>
+      <span class="pill" id="totalCount">الإجمالي: 0</span>
+      <span class="spacer" style="margin-inline-start:auto"></span>
+      <button class="btn btn-ghost btn-sm" type="button" id="refreshBtn">تحديث</button>
+    </div>
+    <div id="list"><div class="skeleton">بيتم تحميل الحجوزات...</div></div>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

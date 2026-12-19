@@ -15,8 +15,264 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=6">
 <script>document.documentElement.classList.add("js-anim");</script>
+<!-- Intro animation styles -->
+<style>
+/* ===== Intro animation (Dr Ghada clinic) ===== */
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+
+#introOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #f1faf7 45%, #e3f4ee 100%);
+  font-family: "Tajawal", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  animation: introFade 0.7s ease 4.55s both;
+}
+#introOverlay.intro-out { animation: none; opacity: 0; transition: opacity .45s ease; }
+
+.intro-inner {
+  position: relative;
+  width: min(86vw, 348px);
+  aspect-ratio: 320 / 360;
+  max-height: 66vh;
+  z-index: 2;
+}
+
+.intro-art { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.intro-halo { animation: introBreathe 3.6s ease-in-out infinite; transform-origin: 160px 176px; }
+.intro-ring { animation: introRing 18s linear infinite; transform-origin: 160px 176px; }
+
+.intro-scene { transform-origin: 160px 200px; }
+.intro-scene-a { animation: introSceneA 4.6s cubic-bezier(.22, .7, .2, 1) both; }
+.intro-scene-b { animation: introSceneB 4.6s cubic-bezier(.22, .7, .2, 1) both; }
+
+.intro-heart { animation: introHeart 2.6s ease-in-out infinite; transform-origin: center; }
+.intro-heart-2 { animation-delay: .7s; }
+.intro-heart-3 { animation-delay: 1.4s; }
+
+.intro-curtain {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 51.5%;
+  z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 16%, rgba(0, 0, 0, .12) 62%, rgba(0, 0, 0, .40) 100%),
+    repeating-linear-gradient(90deg,
+      #0a453f 0px, #0d5850 12px, #11695f 24px, #0d5850 36px,
+      #083b36 48px, #0a453f 58px, #0e5f57 68px, #0a453f 78px);
+  will-change: transform;
+}
+.intro-curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 85% at 50% 38%, rgba(255, 255, 255, .12), rgba(0, 0, 0, .16) 55%, rgba(0, 0, 0, .45) 100%);
+}
+.intro-curtain::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .20), rgba(255, 255, 255, 0));
+}
+.intro-curtain-l::after { right: 0; }
+.intro-curtain-r::after { left: 0; transform: scaleX(-1); }
+.intro-curtain-l {
+  left: 0;
+  box-shadow: 24px 0 60px -30px rgba(0, 0, 0, .6);
+  animation: introCurtainL 2.4s cubic-bezier(.7, .02, .3, 1) 1.7s both;
+}
+.intro-curtain-r {
+  right: 0;
+  box-shadow: -24px 0 60px -30px rgba(0, 0, 0, .6);
+  animation: introCurtainR 2.4s cubic-bezier(.7, .02, .3, 1) 1.7s both;
+}
+
+.intro-skip {
+  position: fixed;
+  inset-inline-end: 16px;
+  top: 16px;
+  z-index: 4;
+  font: 600 14px/1 "Tajawal", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  color: #0b3f3a;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid rgba(15, 118, 110, .28);
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: introSkip 4.9s linear both;
+}
+.intro-skip:hover { background: #fff; }
+.intro-skip:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+
+@keyframes introFade { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+@keyframes introSceneA {
+  0%   { opacity: 0; transform: translateY(10px) scale(.97); }
+  10%  { opacity: 1; transform: none; }
+  55%  { opacity: 1; transform: none; }
+  62%  { opacity: 0; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes introSceneB {
+  0%, 68% { opacity: 0; transform: translateY(12px) scale(.96); }
+  80%     { opacity: 1; transform: none; }
+  100%    { opacity: 1; transform: none; }
+}
+
+@keyframes introCurtainL {
+  0%   { transform: translateX(-101%); }
+  42%  { transform: translateX(0); }
+  58%  { transform: translateX(0); }
+  100% { transform: translateX(-101%); }
+}
+@keyframes introCurtainR {
+  0%   { transform: translateX(101%); }
+  42%  { transform: translateX(0); }
+  58%  { transform: translateX(0); }
+  100% { transform: translateX(101%); }
+}
+
+@keyframes introSkip {
+  0%, 6%   { opacity: 0; }
+  12%      { opacity: 1; }
+  88%      { opacity: 1; }
+  100%     { opacity: 0; }
+}
+
+@keyframes introBreathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.035); }
+}
+
+@keyframes introRing {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes introHeart {
+  0%, 100% { transform: translateY(0) scale(1); opacity: .9; }
+  50%      { transform: translateY(-7px) scale(1.08); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #introOverlay, .intro-scene, .intro-curtain, .intro-skip, .intro-halo, .intro-ring, .intro-heart {
+    animation: none !important;
+  }
+}
+</style>
 </head>
 <body>
+<!-- Intro animation -->
+<div id="introOverlay" role="presentation">
+  <div class="intro-inner">
+    <svg class="intro-art" viewBox="0 0 320 360" role="img" aria-label="رسم توضيحي: سيدة حامل، ثم أم تحتضن طفلها">
+      <defs>
+        <radialGradient id="introGlow" cx="50%" cy="45%" r="62%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="58%" stop-color="#e9f7f2"/>
+          <stop offset="100%" stop-color="#d3ece3" stop-opacity=".55"/>
+        </radialGradient>
+        <linearGradient id="introDress" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#12807a"/>
+          <stop offset="100%" stop-color="#083f3a"/>
+        </linearGradient>
+        <linearGradient id="introBlanket" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f8c3cd"/>
+          <stop offset="100%" stop-color="#e07f92"/>
+        </linearGradient>
+      </defs>
+
+      <circle class="intro-halo" cx="160" cy="178" r="122" fill="url(#introGlow)"/>
+      <circle class="intro-ring" cx="160" cy="178" r="138" fill="none" stroke="#0f766e" stroke-opacity=".16" stroke-dasharray="2 11" stroke-width="2"/>
+
+      <!-- Scene 1: pregnant -->
+      <g class="intro-scene intro-scene-a">
+        <ellipse cx="168" cy="312" rx="58" ry="8" fill="#0f766e" opacity=".10"/>
+        <path d="M151 248 C150 268 150 288 151 304 L162 304 C163 286 162 266 161 248 Z" fill="#c8a08c"/>
+        <path d="M178 248 C177 266 177 286 178 304 L189 304 C190 288 189 268 188 248 Z" fill="#c8a08c"/>
+        <ellipse cx="155" cy="307" rx="9" ry="4.5" fill="#0b4a45"/>
+        <ellipse cx="184" cy="307" rx="9" ry="4.5" fill="#0b4a45"/>
+        <path fill="url(#introDress)" d="M138 252 C138 236 137 226 139 214 C130 208 128 196 130 184 C132 168 134 154 138 144 C141 134 145 128 152 125 L164 125 C172 131 177 142 179 153 C190 165 202 179 206 196 C210 212 204 226 199 238 C197 244 196 248 196 252 Z"/>
+        <path d="M206 194 C212 206 208 218 201 226" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="6" stroke-linecap="round"/>
+        <path d="M165 131 C180 145 190 166 194 184" fill="none" stroke="#e3b494" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="196" cy="190" r="6" fill="#e3b494"/>
+        <path d="M150 102 h13 v28 h-13 z" fill="#e3b494"/>
+        <circle cx="154" cy="88" r="23" fill="#5a3f34"/>
+        <circle cx="132" cy="80" r="12" fill="#5a3f34"/>
+        <path d="M150 68 C163 67 172 77 173 88 C174 90 177 94 176 97 C175 100 172 100 171 101 C170 106 166 111 159 112 C149 113 141 104 140 92 C139 79 142 70 150 68 Z" fill="#eec3a4"/>
+        <path d="M148 68 C157 64 167 68 171 76 C164 71 154 70 148 74 C143 77 141 82 141 88 C138 80 141 72 148 68 Z" fill="#5a3f34"/>
+        <path d="M159 85 C161 82 166 82 169 85" fill="none" stroke="#7a5344" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M161 89 C163 91 166 91 168 89" fill="none" stroke="#7a5344" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M167 99 C168.5 100.5 170.5 100 171.5 98.5" fill="none" stroke="#b5715d" stroke-width="1.6" stroke-linecap="round"/>
+        <g transform="translate(236 118)"><path class="intro-heart" d="M0 4 C-1 1 -5 0 -7 2 C-9 4 -8 8 -4 11 L0 14 L4 11 C8 8 9 4 7 2 C5 0 1 1 0 4 Z" fill="#e8899b" opacity=".85"/></g>
+        <g transform="translate(252 152) scale(.72)"><path class="intro-heart intro-heart-2" d="M0 4 C-1 1 -5 0 -7 2 C-9 4 -8 8 -4 11 L0 14 L4 11 C8 8 9 4 7 2 C5 0 1 1 0 4 Z" fill="#e8899b" opacity=".6"/></g>
+      </g>
+
+      <!-- Scene 2: mother with newborn -->
+      <g class="intro-scene intro-scene-b">
+        <ellipse cx="168" cy="312" rx="58" ry="8" fill="#0f766e" opacity=".10"/>
+        <path d="M151 248 C150 268 150 288 151 304 L162 304 C163 286 162 266 161 248 Z" fill="#c8a08c"/>
+        <path d="M178 248 C177 266 177 286 178 304 L189 304 C190 288 189 268 188 248 Z" fill="#c8a08c"/>
+        <ellipse cx="155" cy="307" rx="9" ry="4.5" fill="#0b4a45"/>
+        <ellipse cx="184" cy="307" rx="9" ry="4.5" fill="#0b4a45"/>
+        <path fill="url(#introDress)" d="M138 252 C138 236 137 226 139 214 C130 208 128 196 130 184 C132 168 134 154 138 144 C141 134 145 128 152 125 L164 125 C172 131 177 142 179 153 C188 165 197 178 200 194 C203 210 198 224 194 236 C192 243 191 248 191 252 Z"/>
+        <path d="M166 131 C182 148 190 172 192 196" fill="none" stroke="#e3b494" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="196" cy="203" rx="18" ry="14" fill="url(#introBlanket)" transform="rotate(28 196 203)"/>
+        <path d="M184 196 C192 202 202 203 208 198" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="192" cy="180" r="10.5" fill="#f2c9ab"/>
+        <path d="M182 178 C183 171 189 168 194 169 C199 170 201 174 201 177 C196 174 186 173 182 178 Z" fill="#6b4a3a"/>
+        <path d="M187 181 C188.5 182.5 191 182.5 192.5 181" fill="none" stroke="#8a6350" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M185 186 C186.5 187.5 188.5 187 189.5 185.5" fill="none" stroke="#b5715d" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="199" cy="206" r="6" fill="#e3b494"/>
+        <path d="M149 104 h13 v26 h-13 z" fill="#e3b494"/>
+        <circle cx="153" cy="90" r="23" fill="#5a3f34"/>
+        <circle cx="131" cy="82" r="12" fill="#5a3f34"/>
+        <path d="M149 70 C162 69 171 79 172 90 C173 92 176 96 175 99 C174 102 171 102 170 103 C169 108 165 113 158 114 C148 115 140 106 139 94 C138 81 141 72 149 70 Z" fill="#eec3a4" transform="rotate(7 155 94)"/>
+        <path d="M147 70 C156 66 166 70 170 78 C163 73 153 72 147 76 C142 79 140 84 140 90 C137 82 140 74 147 70 Z" fill="#5a3f34" transform="rotate(7 155 94)"/>
+        <path d="M158 91 C160 94 165 94 168 91" fill="none" stroke="#7a5344" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M166 101 C167.5 102.5 169.5 102 170.5 100.5" fill="none" stroke="#b5715d" stroke-width="1.6" stroke-linecap="round"/>
+        <g transform="translate(238 114)"><path class="intro-heart" d="M0 4 C-1 1 -5 0 -7 2 C-9 4 -8 8 -4 11 L0 14 L4 11 C8 8 9 4 7 2 C5 0 1 1 0 4 Z" fill="#e8899b" opacity=".9"/></g>
+        <g transform="translate(254 148) scale(.7)"><path class="intro-heart intro-heart-2" d="M0 4 C-1 1 -5 0 -7 2 C-9 4 -8 8 -4 11 L0 14 L4 11 C8 8 9 4 7 2 C5 0 1 1 0 4 Z" fill="#e8899b" opacity=".65"/></g>
+        <g transform="translate(226 90) scale(.6)"><path class="intro-heart intro-heart-3" d="M0 4 C-1 1 -5 0 -7 2 C-9 4 -8 8 -4 11 L0 14 L4 11 C8 8 9 4 7 2 C5 0 1 1 0 4 Z" fill="#e8899b" opacity=".5"/></g>
+      </g>
+    </svg>
+  </div>
+  <div class="intro-curtain intro-curtain-l" aria-hidden="true"></div>
+  <div class="intro-curtain intro-curtain-r" aria-hidden="true"></div>
+  <button type="button" class="intro-skip">تخطي المقدمة</button>
+</div>
+
+<script>
+(function () {
+  var KEY = "ghada-intro-seen";
+  var o = document.getElementById("introOverlay");
+  if (!o) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var seen = false;
+  try { seen = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+  if (seen || reduce) {
+    if (o.parentNode) o.parentNode.removeChild(o);
+    return;
+  }
+  try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+  document.documentElement.classList.add("intro-lock");
+  window.__introShown = true;
+  setTimeout(function () {
+    document.documentElement.classList.remove("intro-lock");
+  }, 8000);
+})();
+</script>
 <a class="skip-link" href="#booking">روحي على الحجز</a>
 <div class="page-glow" aria-hidden="true"></div>
 
@@ -410,5 +666,39 @@
   setTimeout(revealVisible, 900);
 })();
 </script>
+<script>
+(function () {
+  var o = document.getElementById("introOverlay");
+  if (!o || !window.__introShown) {
+    document.documentElement.classList.remove("intro-lock");
+    return;
+  }
+  var closed = false;
+  function finish() {
+    if (closed) return;
+    closed = true;
+    document.documentElement.classList.remove("intro-lock");
+    o.classList.add("intro-out");
+    setTimeout(function () {
+      if (o.parentNode) o.parentNode.removeChild(o);
+    }, 500);
+  }
+  var timer = setTimeout(finish, 5150);
+  var skip = o.querySelector(".intro-skip");
+  if (skip) {
+    skip.addEventListener("click", function () {
+      clearTimeout(timer);
+      finish();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      clearTimeout(timer);
+      finish();
+    }
+  });
+})();
+</script>
 </body>
 </html>
+

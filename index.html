@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>document.documentElement.classList.add("js-anim");</script>
 </head>
 <body>
@@ -267,6 +267,29 @@
                 </div>
               </div>
               <p>الميعاد بيتحفظ باسمك أول ما تبعتي الطلب، وبيتأكد نهائي بعد ما العيادة تستلم التحويل. لو التحويل مجاش، الميعاد بيرجع متاح لغيرك.</p>
+
+              <div class="upload-block">
+                <span class="upload-title">صورة تحويل العربون (سكرين شوت)</span>
+                <p class="upload-lead">حوّلي <b><span id="depositAmount2">50</span> جنيه</b> فودافون كاش على الرقم اللي فوق، وبعدها خدي سكرين شوت من رسالة التحويل وارفعيها هنا. الصورة دي إجباري — من غيرها الحجز مش بيتبعت خالص والميعاد مش بيتحفظ، عشان نضمن إن كل ميعاد محجوز اتحوّل عربونه فعلاً.</p>
+                <label class="upload-drop" for="depositShot" id="uploadDrop">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                  <b>ارفعي صورة التحويل</b>
+                  <span>صوّري الشاشة دلوقتي، أو اختاري الصورة من معرض الموبايل (JPG أو PNG)</span>
+                </label>
+                <input id="depositShot" name="depositShot" class="upload-input" type="file" accept="image/*" aria-describedby="uploadWhy">
+                <div class="upload-preview" id="uploadPreview" hidden>
+                  <button type="button" class="upload-thumb-btn" id="uploadZoom" aria-label="تكبير صورة التحويل">
+                    <img id="uploadPreviewImg" alt="صورة التحويل اللي هترفعيها">
+                  </button>
+                  <div class="upload-file">
+                    <b id="uploadFileName"></b>
+                    <span id="uploadFileMeta"></span>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="uploadClear">تغيير</button>
+                </div>
+                <p class="upload-why" id="uploadWhy">لازم صورة التحويل — الحجز من غيرها مش بيتم.</p>
+                <div class="upload-error" id="uploadError" role="alert"></div>
+              </div>
             </div>
 
             <div class="field">
@@ -345,7 +368,7 @@
 </noscript>
 
 <script src="config.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script>
 (function () {
   var header = document.querySelector(".site-header");

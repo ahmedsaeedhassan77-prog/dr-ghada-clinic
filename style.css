@@ -978,3 +978,152 @@ p { margin: 0; }
   color: var(--muted);
   font-size: 14px;
 }
+
+/* ---------- رفع صورة التحويل (الفورم) ---------- */
+.upload-block {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(15, 118, 110, .3);
+  display: grid;
+  gap: 10px;
+}
+.upload-title { font-size: 13.5px; font-weight: 700; color: var(--teal-deep); }
+.upload-lead { margin: 0 !important; font-size: 12.5px !important; color: var(--ink-2) !important; line-height: 1.9; }
+.upload-drop {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 18px 14px;
+  border-radius: 16px;
+  border: 1.5px dashed rgba(15, 118, 110, .45);
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color .15s ease, background .15s ease;
+}
+.upload-drop:hover, .upload-drop:focus-within { border-color: var(--teal-strong); background: #f6fbfa; }
+.upload-drop svg { width: 26px; height: 26px; color: var(--teal-strong); }
+.upload-drop b { font-size: 13.5px; color: var(--teal-deep); }
+.upload-drop span { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.upload-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.upload-thumb-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  flex: none;
+  border-radius: 12px;
+  overflow: hidden;
+  line-height: 0;
+}
+.upload-thumb-btn img {
+  width: 62px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+.upload-file { display: grid; gap: 2px; min-width: 0; }
+.upload-file b {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 30vw;
+}
+.upload-file span { font-size: 11.5px; color: var(--muted); }
+.upload-preview .btn { margin-inline-start: auto; flex: none; }
+.upload-why { margin: 0 !important; font-size: 12px !important; color: var(--teal-deep) !important; font-weight: 600; }
+.upload-error {
+  display: none;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #fdeef1;
+  color: #8e2b3d;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.upload-error.show { display: block; }
+
+/* ---------- صورة التحويل في لوحة الحجوزات ---------- */
+.booking-shot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--mint-soft);
+  border: 1px dashed rgba(15, 118, 110, .3);
+}
+.booking-shot .shot-thumb {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+  flex: none;
+  border-radius: 12px;
+}
+.booking-shot .shot-thumb img {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  border: 1px solid var(--line);
+}
+.booking-shot .shot-thumb:hover img { border-color: var(--teal-strong); }
+.booking-shot .shot-cap { font-size: 12.5px; color: var(--teal-deep); font-weight: 700; line-height: 1.7; }
+.booking-shot .shot-cap span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.booking-shot.missing { background: #fdf1e3; border-color: #f2d5ad; }
+.booking-shot.missing .shot-cap { color: #8a5a1e; }
+
+.shot-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 30, 28, .9);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.shot-lightbox[hidden] { display: none; }
+.shot-lightbox img {
+  max-width: min(96vw, 900px);
+  max-height: 88vh;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+}
+.shot-close {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+body.shot-open { overflow: hidden; }

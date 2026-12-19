@@ -20,6 +20,17 @@
   var successDeposit = document.getElementById("successDeposit");
   var yearEl = document.getElementById("year");
 
+  /* صورة تحويل العربون */
+  var depositShot = document.getElementById("depositShot");
+  var depositAmount2 = document.getElementById("depositAmount2");
+  var uploadDrop = document.getElementById("uploadDrop");
+  var uploadPreview = document.getElementById("uploadPreview");
+  var uploadPreviewImg = document.getElementById("uploadPreviewImg");
+  var uploadFileName = document.getElementById("uploadFileName");
+  var uploadFileMeta = document.getElementById("uploadFileMeta");
+  var uploadClear = document.getElementById("uploadClear");
+  var uploadError = document.getElementById("uploadError");
+
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ---------- helpers ---------- */
@@ -123,9 +134,157 @@
   }
 
   if (depositAmountEl) depositAmountEl.textContent = String(DEPOSIT_AMOUNT);
+  if (depositAmount2) depositAmount2.textContent = String(DEPOSIT_AMOUNT);
   if (depositNumberEl) {
     depositNumberEl.textContent = depositNumberPretty(DEPOSIT_NUMBER);
     depositNumberEl.href = "tel:" + String(DEPOSIT_NUMBER).replace(/\s/g, "");
+  }
+
+
+  /* ---------- صورة تحويل العربون ----------
+     الصورة بتتصغّر في المتصفح قبل الإرسال: السكرين شوت من الموبايل بيبقى
+     تقيل (2-5 ميجا)، فبنحوّله JPEG بأطول ضلع 1100 بكسل ونبعته مع الحجز. */
+  var SHOT_MAX_CHARS = 470000;   /* أقصى طول لنص الصورة بعد التصغير */
+
+  var shotDataUrl = "";
+  var shotBusy = false;
+
+  function showUploadError(message) {
+    if (!uploadError) return;
+    uploadError.textContent = message;
+    uploadError.classList.add("show");
+    uploadError.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  function clearUploadError() {
+    if (!uploadError) return;
+    uploadError.textContent = "";
+    uploadError.classList.remove("show");
+  }
+
+  function readAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || "")); };
+      reader.onerror = function () { reject(new Error("read")); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function decodeImage(dataUrl) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error("decode")); };
+      img.src = dataUrl;
+    });
+  }
+
+  function encodeJpeg(img, maxEdge, quality) {
+    var w = img.naturalWidth || img.width;
+    var h = img.naturalHeight || img.height;
+    if (!w || !h) throw new Error("empty");
+    var scale = Math.min(1, maxEdge / Math.max(w, h));
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    var ctx = canvas.getContext("2d");
+    /* خلفية بيضا: لو الصورة PNG بشفافية تطلع بيضا مش سودا */
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", quality);
+  }
+
+  function shrinkShot(img) {
+    var attempts = [[1100, 0.78], [900, 0.66], [720, 0.55]];
+    var out = "";
+    for (var i = 0; i < attempts.length; i++) {
+      out = encodeJpeg(img, attempts[i][0], attempts[i][1]);
+      if (out.length <= SHOT_MAX_CHARS) return out;
+    }
+    return out;
+  }
+
+  function formatBytes(bytes) {
+    if (!bytes) return "";
+    if (bytes < 1024) return bytes + " بايت";
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " كيلو";
+    return (bytes / (1024 * 1024)).toFixed(1) + " ميجا";
+  }
+
+  function resetShot() {
+    shotDataUrl = "";
+    if (depositShot) depositShot.value = "";
+    if (uploadPreview) uploadPreview.hidden = true;
+    if (uploadPreviewImg) uploadPreviewImg.removeAttribute("src");
+    if (uploadDrop) uploadDrop.hidden = false;
+    if (uploadFileName) uploadFileName.textContent = "";
+    if (uploadFileMeta) uploadFileMeta.textContent = "";
+  }
+
+  function takeShot(file) {
+    clearUploadError();
+    if (!file) { resetShot(); return; }
+    if (!/^image\//.test(String(file.type || ""))) {
+      resetShot();
+      showUploadError("الملف ده مش صورة. ارفعي صورة التحويل من معرض الصور، أو صوّري الشاشة تاني — JPG أو PNG.");
+      return;
+    }
+    shotBusy = true;
+    submitBtn.disabled = true;
+    var label = submitBtn.textContent;
+    submitBtn.textContent = "بيتم تجهيز الصورة...";
+
+    readAsDataUrl(file)
+      .then(decodeImage)
+      .then(function (img) {
+        var dataUrl = shrinkShot(img);
+        if (!dataUrl || dataUrl.indexOf("data:image/") !== 0) throw new Error("encode");
+        shotDataUrl = dataUrl;
+        if (uploadPreviewImg) uploadPreviewImg.src = dataUrl;
+        if (uploadFileName) uploadFileName.textContent = file.name || "صورة التحويل";
+        if (uploadFileMeta) {
+          uploadFileMeta.textContent = formatBytes(file.size) + " — جاهزة تتبعت مع الحجز";
+        }
+        if (uploadPreview) uploadPreview.hidden = false;
+        if (uploadDrop) uploadDrop.hidden = true;
+      })
+      .catch(function () {
+        resetShot();
+        showUploadError("مش عارفين نقرا الصورة دي. جربي صورة تانية من معرض الموبايل (JPG أو PNG).");
+      })
+      .then(function () {
+        shotBusy = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = label;
+      });
+  }
+
+  if (depositShot) {
+    depositShot.addEventListener("change", function () {
+      takeShot(depositShot.files && depositShot.files[0]);
+    });
+  }
+  if (uploadClear) {
+    uploadClear.addEventListener("click", function () {
+      resetShot();
+      clearUploadError();
+      if (depositShot) depositShot.click();
+    });
+  }
+  var uploadZoom = document.getElementById("uploadZoom");
+  if (uploadZoom) {
+    uploadZoom.addEventListener("click", function () {
+      if (!shotDataUrl) return;
+      var w = window.open("", "_blank");
+      if (!w) return;
+      var img = w.document.createElement("img");
+      img.src = shotDataUrl;
+      img.style.cssText = "max-width:100%;height:auto;display:block;margin:0 auto";
+      w.document.body.style.cssText = "margin:0;background:#0b1f1d";
+      w.document.body.appendChild(img);
+    });
   }
 
   var selectedTime = "";
@@ -318,6 +477,17 @@
     var problem = validate(data);
     if (problem) { showError(problem); return; }
 
+    if (shotBusy) {
+      showError("استني لحظة، بنجهز صورة التحويل.");
+      return;
+    }
+    if (!shotDataUrl) {
+      showError("ناقصة صورة التحويل. حوّلي " + DEPOSIT_AMOUNT + " جنيه فودافون كاش على " +
+        depositNumberPretty(DEPOSIT_NUMBER) + "، وبعدها ارفعي سكرين شوت التحويل — من غيرها الحجز مش بيتم.");
+      showUploadError("ارفعي صورة التحويل الأول — الحجز من غير صورة التحويل مش بيتبعت.");
+      return;
+    }
+
     submitBtn.disabled = true;
     submitBtn.textContent = "بيتم إرسال الحجز...";
 
@@ -335,7 +505,8 @@
         phone: data.phone.replace(/[\s\-()]/g, ""),
         preferred_date: data.date,
         preferred_time: data.time,
-        reason: data.reason || null
+        reason: data.reason || null,
+        deposit_image: shotDataUrl
       })
     }).then(function (res) {
       if (res.status === 409) {
@@ -372,7 +543,7 @@
       ["التاريخ", formatDate(data.date)],
       ["الوقت", formatTime(data.time)],
       ["الموبايل", data.phone],
-      ["العربون", DEPOSIT_AMOUNT + " جنيه — بانتظار التحويل"]
+      ["العربون", DEPOSIT_AMOUNT + " جنيه — اتبعتت صورة التحويل"]
     ];
     rows.forEach(function (row) {
       var div = document.createElement("div");
@@ -396,6 +567,8 @@
   againBtn.addEventListener("click", function () {
     form.reset();
     clearError();
+    resetShot();
+    clearUploadError();
     selectedTime = "";
     currentDate = "";
     successPanel.hidden = true;

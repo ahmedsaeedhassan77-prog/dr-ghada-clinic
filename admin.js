@@ -18,6 +18,36 @@
   var refreshBtn = document.getElementById("refreshBtn");
   var logoutBtn = document.getElementById("logoutBtn");
 
+  /* عارض صورة التحويل بالحجم الكامل */
+  var shotLightbox = document.getElementById("shotLightbox");
+  var shotFull = document.getElementById("shotFull");
+  var shotClose = document.getElementById("shotClose");
+
+  function openShot(src, name) {
+    if (!shotLightbox || !shotFull || !src) return;
+    shotFull.src = src;
+    shotFull.alt = "صورة تحويل العربون — " + (name || "");
+    shotLightbox.hidden = false;
+    document.body.classList.add("shot-open");
+  }
+
+  function closeShot() {
+    if (!shotLightbox || !shotFull) return;
+    shotLightbox.hidden = true;
+    shotFull.removeAttribute("src");
+    document.body.classList.remove("shot-open");
+  }
+
+  if (shotClose) shotClose.addEventListener("click", closeShot);
+  if (shotLightbox) {
+    shotLightbox.addEventListener("click", function (event) {
+      if (event.target === shotLightbox) closeShot();
+    });
+  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeShot();
+  });
+
   /* ---------- helpers ---------- */
   function pad(n) { return n < 10 ? "0" + n : String(n); }
 
@@ -236,6 +266,43 @@
       reason.textContent = row.reason;
       card.appendChild(reason);
     }
+
+    /* صورة تحويل العربون — دوسي عليها تتكبّر */
+    var shot = document.createElement("div");
+    if (row.deposit_image) {
+      shot.className = "booking-shot";
+      var thumb = document.createElement("button");
+      thumb.type = "button";
+      thumb.className = "shot-thumb";
+      thumb.setAttribute("aria-label", "تكبير صورة تحويل العربون");
+      var shotImg = document.createElement("img");
+      shotImg.src = row.deposit_image;
+      shotImg.alt = "صورة تحويل العربون — " + row.name;
+      shotImg.loading = "lazy";
+      thumb.appendChild(shotImg);
+      thumb.addEventListener("click", function () {
+        openShot(row.deposit_image, row.name);
+      });
+      shot.appendChild(thumb);
+
+      var shotCap = document.createElement("div");
+      shotCap.className = "shot-cap";
+      shotCap.textContent = "صورة تحويل العربون";
+      var shotHint = document.createElement("span");
+      shotHint.textContent = "دوسي على الصورة تشوفيها كبيرة";
+      shotCap.appendChild(shotHint);
+      shot.appendChild(shotCap);
+    } else {
+      shot.className = "booking-shot missing";
+      var missing = document.createElement("div");
+      missing.className = "shot-cap";
+      missing.textContent = "مفيش صورة تحويل مع الحجز ده";
+      var missingHint = document.createElement("span");
+      missingHint.textContent = "الحجز ده اتعمل قبل ما نطلب صورة التحويل.";
+      missing.appendChild(missingHint);
+      shot.appendChild(missing);
+    }
+    card.appendChild(shot);
 
     var actions = document.createElement("div");
     actions.className = "booking-actions";

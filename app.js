@@ -37,9 +37,12 @@
     return h12 + ":" + m + " " + suffix;
   }
 
+  /* أرقام لاتينية زي باقي الموقع (٢٠ → 20) */
+  var DATE_LOCALE = "ar-EG-u-nu-latn";
+
   function formatDate(value) {
     try {
-      return new Intl.DateTimeFormat("ar-EG", {
+      return new Intl.DateTimeFormat(DATE_LOCALE, {
         weekday: "long", day: "numeric", month: "long", year: "numeric"
       }).format(parseIso(value));
     } catch (e) {

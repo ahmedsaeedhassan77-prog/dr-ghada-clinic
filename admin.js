@@ -20,11 +20,14 @@
   /* ---------- helpers ---------- */
   function pad(n) { return n < 10 ? "0" + n : String(n); }
 
+  /* أرقام لاتينية زي باقي الموقع (٢٠ → 20) */
+  var DATE_LOCALE = "ar-EG-u-nu-latn";
+
   function formatDate(value) {
     var parts = String(value).split("-");
     var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     try {
-      return new Intl.DateTimeFormat("ar-EG", {
+      return new Intl.DateTimeFormat(DATE_LOCALE, {
         weekday: "long", day: "numeric", month: "long", year: "numeric"
       }).format(d);
     } catch (e) {

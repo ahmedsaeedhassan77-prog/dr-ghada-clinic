@@ -16,6 +16,9 @@
   var totalCountEl = document.getElementById("totalCount");
   var depositCountEl = document.getElementById("depositCount");
   var refreshBtn = document.getElementById("refreshBtn");
+  var visitTotalEl = document.getElementById("visitTotal");
+  var visitTodayEl = document.getElementById("visitToday");
+  var visitWeekEl = document.getElementById("visitWeek");
   var logoutBtn = document.getElementById("logoutBtn");
 
   /* عارض صورة التحويل بالحجم الكامل */
@@ -127,6 +130,22 @@
     listCard.hidden = false;
     logoutBtn.hidden = false;
     load();
+    loadVisits();
+  }
+
+  /* عدّاد زوار الموقع — الرقم بيظهر هنا بس، بعد الباسورد */
+  function loadVisits() {
+    if (!visitTotalEl) return;
+    api("rpc/admin_visits", { p_password: password }).then(function (data) {
+      var v = data || {};
+      visitTotalEl.textContent = "زوار الموقع: " + (v.total != null ? v.total : "—");
+      if (visitTodayEl) visitTodayEl.textContent = "زوار النهاردة: " + (v.today != null ? v.today : "—");
+      if (visitWeekEl) visitWeekEl.textContent = "زوار آخر 7 أيام: " + (v.last7 != null ? v.last7 : "—");
+    }).catch(function () {
+      visitTotalEl.textContent = "زوار الموقع: —";
+      if (visitTodayEl) visitTodayEl.textContent = "زوار النهاردة: —";
+      if (visitWeekEl) visitWeekEl.textContent = "زوار آخر 7 أيام: —";
+    });
   }
 
   function lock() {
@@ -435,7 +454,10 @@
     return card;
   }
 
-  refreshBtn.addEventListener("click", load);
+  refreshBtn.addEventListener("click", function () {
+    load();
+    loadVisits();
+  });
 
   /* ---------- boot ---------- */
   var saved = sessionStorage.getItem(STORAGE_KEY);
@@ -446,3 +468,4 @@
     passwordInput.focus();
   }
 })();
+

@@ -190,6 +190,8 @@ a { color: var(--teal); }
 /* ---------- sections ---------- */
 section { padding: 46px 0; }
 
+section[id] { scroll-margin-top: 84px; }
+
 .section-head { margin-bottom: 26px; }
 .section-head h2 {
   margin: 0 0 8px;

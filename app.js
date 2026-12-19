@@ -11,7 +11,6 @@
   var submitBtn = document.getElementById("submitBtn");
   var againBtn = document.getElementById("againBtn");
   var dateInput = document.getElementById("date");
-  var dateDisplay = document.getElementById("dateDisplay");
   var dateText = document.getElementById("dateText");
   var timeInput = document.getElementById("time");
   var slotGrid = document.getElementById("slotGrid");
@@ -69,12 +68,14 @@
     if (dateText) dateText.textContent = prettyDate(dateInput.value);
   }
 
-  if (dateDisplay) {
-    dateDisplay.addEventListener("click", function () {
+  /* خانة التاريخ: الـinput الأصلي (type=date) بيغطي الخانة كلها،
+     فأي دوسة عليها بتوصل للـinput والكاليندر بيفتح طبيعي على الموبايل.
+     على الديسكتوب بنطلب showPicker لو المتصفح بيدعمها. */
+  if (dateInput) {
+    dateInput.addEventListener("click", function () {
       if (typeof dateInput.showPicker === "function") {
-        try { dateInput.showPicker(); return; } catch (e) { /* fall through */ }
+        try { dateInput.showPicker(); } catch (e) { /* المتصفح فاتحه بنفسه */ }
       }
-      dateInput.focus();
     });
   }
 

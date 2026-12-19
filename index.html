@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script>document.documentElement.classList.add("js-anim");</script>
 </head>
 <body>
@@ -239,13 +239,13 @@
             </div>
 
             <div class="field">
-              <label for="dateDisplay">تاريخ الزيارة</label>
+              <label for="date">تاريخ الزيارة</label>
               <div class="date-field">
-                <button type="button" class="date-display" id="dateDisplay">
+                <div class="date-display" id="dateDisplay" aria-hidden="true">
                   <span id="dateText">اختاري التاريخ</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-                </button>
-                <input id="date" name="date" type="date" lang="ar-EG-u-nu-latn" required class="date-native" tabindex="-1">
+                </div>
+                <input id="date" name="date" type="date" lang="ar-EG-u-nu-latn" required class="date-native" aria-label="تاريخ الزيارة">
               </div>
               <p class="field-hint">التاريخ بالشكل ده: يوم/شهر/سنة</p>
             </div>
@@ -344,8 +344,8 @@
   <div class="noscript">الحجز أونلاين محتاج تشغيل الجافاسكريبت في المتصفح. ممكن تحجزي بالتليفون: <a href="tel:+201203294647">01203294647</a></div>
 </noscript>
 
-<script src="config.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="app.js?v=5"></script>
 <script>
 (function () {
   var header = document.querySelector(".site-header");

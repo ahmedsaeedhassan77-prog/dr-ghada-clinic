@@ -14,6 +14,7 @@
   var listEl = document.getElementById("list");
   var newCountEl = document.getElementById("newCount");
   var totalCountEl = document.getElementById("totalCount");
+  var depositCountEl = document.getElementById("depositCount");
   var refreshBtn = document.getElementById("refreshBtn");
   var logoutBtn = document.getElementById("logoutBtn");
 
@@ -159,10 +160,15 @@
   function render(rows) {
     listEl.textContent = "";
     var newCount = 0;
-    rows.forEach(function (row) { if (row.status !== "seen") newCount++; });
+    var pendingDeposit = 0;
+    rows.forEach(function (row) {
+      if (row.status !== "seen") newCount++;
+      if (row.deposit_state !== "paid") pendingDeposit++;
+    });
 
     newCountEl.textContent = "جديد: " + newCount;
     totalCountEl.textContent = "الإجمالي: " + rows.length;
+    if (depositCountEl) depositCountEl.textContent = "عربون مستني: " + pendingDeposit;
 
     if (!rows.length) {
       var empty = document.createElement("div");
@@ -195,6 +201,11 @@
       badge.textContent = "جديد";
       top.appendChild(badge);
     }
+
+    var deposit = document.createElement("span");
+    deposit.className = "pill " + (row.deposit_state === "paid" ? "paid" : "pending");
+    deposit.textContent = row.deposit_state === "paid" ? "العربون مدفوع" : "بانتظار العربون";
+    top.appendChild(deposit);
 
     var when = document.createElement("span");
     when.className = "when";
@@ -255,6 +266,62 @@
     call.href = "tel:" + String(row.phone).replace(/\s/g, "");
     call.textContent = "اتصال";
     actions.appendChild(call);
+
+    /* تأكيد العربون (فودافون كاش) */
+    var paid = row.deposit_state === "paid";
+    var depositBtn = document.createElement("button");
+    depositBtn.type = "button";
+    depositBtn.className = paid ? "" : "primary";
+    depositBtn.textContent = paid ? "إلغاء تأكيد العربون" : "تأكيد العربون";
+    depositBtn.addEventListener("click", function () {
+      var sure = paid || window.confirm("تأكيد إن عربون " + row.name + " وصل (" +
+        formatDate(row.preferred_date) + " — " + formatTime(row.preferred_time) + ")؟");
+      if (!sure) return;
+      depositBtn.disabled = true;
+      depositBtn.textContent = "بيتم الحفظ...";
+      api("rpc/admin_set_deposit", {
+        p_password: password, p_id: row.id, p_paid: !paid
+      }).then(function () {
+        load();
+      }).catch(function (err) {
+        if (err.unauthorized) {
+          lock();
+          showGateError("الباسورد مش صحيح. اكتبيه تاني.");
+          return;
+        }
+        depositBtn.disabled = false;
+        depositBtn.textContent = "مش نافع، جربي تاني";
+      });
+    });
+    actions.appendChild(depositBtn);
+
+    /* إلغاء الحجز بيفضي الميعاد تاني لباقي الحجوزات */
+    var cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "danger";
+    cancel.textContent = "إلغاء الحجز";
+    cancel.addEventListener("click", function () {
+      var sure = window.confirm("تلغي حجز " + row.name + " — " +
+        formatDate(row.preferred_date) + " الساعة " + formatTime(row.preferred_time) +
+        "؟ الميعاد هيفضى تاني.");
+      if (!sure) return;
+      cancel.disabled = true;
+      cancel.textContent = "بيتم الإلغاء...";
+      api("rpc/admin_delete_booking", {
+        p_password: password, p_id: row.id
+      }).then(function () {
+        load();
+      }).catch(function (err) {
+        if (err.unauthorized) {
+          lock();
+          showGateError("الباسورد مش صحيح. اكتبيه تاني.");
+          return;
+        }
+        cancel.disabled = false;
+        cancel.textContent = "مش نافع، جربي تاني";
+      });
+    });
+    actions.appendChild(cancel);
 
     card.appendChild(actions);
     return card;

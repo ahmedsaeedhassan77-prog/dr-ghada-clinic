@@ -1127,3 +1127,28 @@ p { margin: 0; }
   cursor: pointer;
 }
 body.shot-open { overflow: hidden; }
+
+/* شاشة الدخول: رابط الإيميل وملاحظات الحالة */
+.gate-hint {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: #4a6b66;
+}
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #0f766e;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.link-btn:disabled { opacity: .6; cursor: default; }
+.gate-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #0f766e;
+  min-height: 1em;
+}
+.gate-note:empty { display: none; }

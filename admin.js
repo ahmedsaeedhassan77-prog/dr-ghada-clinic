@@ -2,29 +2,44 @@
   "use strict";
 
   var cfg = window.CLINIC_CONFIG || {};
-  var STORAGE_KEY = "ghadaClinicAdminPw";
-  var password = "";
+  var SESSION_KEY = "ghadaClinicSession";
+  var session = null;
 
-  var gateCard = document.getElementById("gateCard");
-  var gateForm = document.getElementById("gateForm");
-  var gateError = document.getElementById("gateError");
-  var gateBtn = document.getElementById("gateBtn");
-  var passwordInput = document.getElementById("password");
-  var listCard = document.getElementById("listCard");
-  var listEl = document.getElementById("list");
-  var newCountEl = document.getElementById("newCount");
-  var totalCountEl = document.getElementById("totalCount");
-  var depositCountEl = document.getElementById("depositCount");
-  var refreshBtn = document.getElementById("refreshBtn");
-  var visitTotalEl = document.getElementById("visitTotal");
-  var visitTodayEl = document.getElementById("visitToday");
-  var visitWeekEl = document.getElementById("visitWeek");
-  var logoutBtn = document.getElementById("logoutBtn");
+  /* منع تضمين الصفحة جوه iframe على موقع تاني (GitHub Pages مبيسمحش بهيدرز) */
+  try {
+    if (window.top !== window.self) {
+      window.top.location = window.self.location.href;
+      document.documentElement.style.display = "none";
+    }
+  } catch (e) {
+    document.documentElement.style.display = "none";
+  }
+
+  function el(id) { return document.getElementById(id); }
+
+  var gateCard = el("gateCard");
+  var gateForm = el("gateForm");
+  var gateError = el("gateError");
+  var gateBtn = el("gateBtn");
+  var emailInput = el("email");
+  var passwordInput = el("password");
+  var magicBtn = el("magicBtn");
+  var gateNote = el("gateNote");
+  var listCard = el("listCard");
+  var listEl = el("list");
+  var newCountEl = el("newCount");
+  var totalCountEl = el("totalCount");
+  var depositCountEl = el("depositCount");
+  var refreshBtn = el("refreshBtn");
+  var visitTotalEl = el("visitTotal");
+  var visitTodayEl = el("visitToday");
+  var visitWeekEl = el("visitWeek");
+  var logoutBtn = el("logoutBtn");
 
   /* عارض صورة التحويل بالحجم الكامل */
-  var shotLightbox = document.getElementById("shotLightbox");
-  var shotFull = document.getElementById("shotFull");
-  var shotClose = document.getElementById("shotClose");
+  var shotLightbox = el("shotLightbox");
+  var shotFull = el("shotFull");
+  var shotClose = el("shotClose");
 
   function openShot(src, name) {
     if (!shotLightbox || !shotFull || !src) return;
@@ -54,7 +69,6 @@
   /* ---------- helpers ---------- */
   function pad(n) { return n < 10 ? "0" + n : String(n); }
 
-  /* أرقام لاتينية زي باقي الموقع (٢٠ → 20) */
   var DATE_LOCALE = "ar-EG-u-nu-latn";
 
   function formatDate(value) {
@@ -94,23 +108,79 @@
       Number(parts[2]) === now.getDate();
   }
 
-  function api(path, body) {
-    return fetch(cfg.supabaseUrl + "/rest/v1/" + path, {
+  /* ---------- تسجيل الدخول (Supabase Auth) ---------- */
+  function authUrl(path) { return cfg.supabaseUrl + "/auth/v1" + path; }
+
+  function saveSession(data) {
+    session = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: Date.now() + (Number(data.expires_in) > 0 ? Number(data.expires_in) : 3600) * 1000,
+      email: (data.user && data.user.email) || (session && session.email) || ""
+    };
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (e) { /* الوضع الخاص */ }
+  }
+
+  function loadSession() {
+    try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch (e) { session = null; }
+  }
+
+  function clearSession() {
+    session = null;
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
+  }
+
+  function tokenRequest(path, body) {
+    return fetch(authUrl(path), {
       method: "POST",
-      headers: {
-        "apikey": cfg.supabaseKey,
-        "Authorization": "Bearer " + cfg.supabaseKey,
-        "Content-Type": "application/json"
-      },
+      headers: { "apikey": cfg.supabaseKey, "Content-Type": "application/json" },
       body: JSON.stringify(body)
     }).then(function (res) {
-      if (res.status === 401 || res.status === 403) {
-        var err = new Error("unauthorized");
-        err.unauthorized = true;
-        throw err;
-      }
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.json();
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) {
+          var err = new Error(data.error_description || data.msg || data.error || ("HTTP " + res.status));
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function signIn(email, password) {
+    return tokenRequest("/token?grant_type=password", { email: email, password: password })
+      .then(function (data) { saveSession(data); return data; });
+  }
+
+  function refreshSession() {
+    if (!session || !session.refresh_token) return Promise.reject(new Error("no_session"));
+    return tokenRequest("/token?grant_type=refresh_token", { refresh_token: session.refresh_token })
+      .then(function (data) { saveSession(data); return data; });
+  }
+
+  function ensureFresh() {
+    if (!session) return Promise.reject(new Error("no_session"));
+    if (session.expires_at - 60000 > Date.now()) return Promise.resolve(session);
+    return refreshSession();
+  }
+
+  /* كل قراءة/تعديل بيمشي بتوكن المستخدم — RLS على السيرفر هي اللي بتسمح أو ترفض */
+  function api(path, options) {
+    options = options || {};
+    return ensureFresh().then(function (s) {
+      var headers = { "apikey": cfg.supabaseKey, "Authorization": "Bearer " + s.access_token };
+      if (options.body) headers["Content-Type"] = "application/json";
+      var init = { method: options.method || "GET", headers: headers };
+      if (options.body) init.body = JSON.stringify(options.body);
+      return fetch(cfg.supabaseUrl + "/rest/v1/" + path, init).then(function (res) {
+        if (res.status === 401 || res.status === 403) {
+          var err = new Error("unauthorized");
+          err.unauthorized = true;
+          throw err;
+        }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text().then(function (t) { return t ? JSON.parse(t) : null; });
+      });
     });
   }
 
@@ -124,20 +194,131 @@
     gateError.classList.remove("show");
   }
 
+  function showNote(message) {
+    if (!gateNote) return;
+    gateNote.textContent = message;
+  }
+
   /* ---------- gate ---------- */
   function openList() {
     gateCard.hidden = true;
     listCard.hidden = false;
     logoutBtn.hidden = false;
+    clearGateError();
     load();
     loadVisits();
   }
 
-  /* عدّاد زوار الموقع — الرقم بيظهر هنا بس، بعد الباسورد */
+  function lock() {
+    clearSession();
+    gateCard.hidden = false;
+    listCard.hidden = true;
+    logoutBtn.hidden = true;
+    if (passwordInput) passwordInput.value = "";
+    listEl.textContent = "";
+  }
+
+  function handleAuthLoss() {
+    lock();
+    showGateError("انتهت الجلسة. سجّلي الدخول تاني.");
+  }
+
+  gateForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    clearGateError();
+    showNote("");
+    var email = (emailInput.value || "").trim();
+    var password = passwordInput.value || "";
+    if (!email) { showGateError("اكتبي إيميل العيادة."); return; }
+    if (!password) { showGateError("اكتبي الباسورد، أو اطلبي رابط دخول على الإيميل."); return; }
+
+    gateBtn.disabled = true;
+    gateBtn.textContent = "بيتم الدخول...";
+
+    signIn(email, password).then(function () {
+      passwordInput.value = "";
+      openList();
+    }).catch(function (err) {
+      if (err && (err.status === 400 || err.status === 401)) {
+        showGateError("الإيميل أو الباسورد غلط. جربي تاني أو اطلبي رابط دخول.");
+      } else {
+        showGateError("مش قادرين نسجّل الدخول دلوقتي. جربي تاني بعد شوية.");
+      }
+    }).then(function () {
+      gateBtn.disabled = false;
+      gateBtn.textContent = "دخول";
+    });
+  });
+
+  if (magicBtn) {
+    magicBtn.addEventListener("click", function () {
+      clearGateError();
+      var email = (emailInput.value || "").trim();
+      if (!email) { showGateError("اكتبي إيميل العيادة الأول."); return; }
+      magicBtn.disabled = true;
+      showNote("بيتم إرسال رابط الدخول...");
+      var redirect = window.location.origin + window.location.pathname;
+      fetch(authUrl("/otp?redirect_to=" + encodeURIComponent(redirect)), {
+        method: "POST",
+        headers: { "apikey": cfg.supabaseKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, create_user: false })
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        showNote("بعتنالك رابط دخول على " + email + ". افتحي الإيميل واضغطي على الرابط.");
+      }).catch(function () {
+        showNote("مش قادرين نبعت الرابط دلوقتي. جربي تاني بعد شوية.");
+      }).then(function () {
+        magicBtn.disabled = false;
+      });
+    });
+  }
+
+  logoutBtn.addEventListener("click", function () {
+    var token = session && session.access_token;
+    if (token) {
+      fetch(authUrl("/logout"), {
+        method: "POST",
+        headers: { "apikey": cfg.supabaseKey, "Authorization": "Bearer " + token }
+      }).catch(function () { /* الخروج محليًا أهم */ });
+    }
+    lock();
+  });
+
+  /* ---------- توكِن جاي من رابط الإيميل (ماجيك لينك / استعادة) ---------- */
+  function cleanUrl() {
+    try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) { /* ignore */ }
+  }
+
+  function takeTokensFromUrl() {
+    var hash = window.location.hash || "";
+    if (hash.length < 2) return false;
+    var params = {};
+    hash.replace(/^#/, "").split("&").forEach(function (pair) {
+      var i = pair.indexOf("=");
+      if (i > 0) params[decodeURIComponent(pair.slice(0, i))] = decodeURIComponent(pair.slice(i + 1));
+    });
+    if (params.error) {
+      cleanUrl();
+      showGateError("الرابط مش صالح أو انتهت صلاحيته. اطلبي رابط جديد.");
+      return false;
+    }
+    if (params.access_token && params.refresh_token) {
+      saveSession({
+        access_token: params.access_token,
+        refresh_token: params.refresh_token,
+        expires_in: params.expires_in
+      });
+      cleanUrl();
+      return true;
+    }
+    return false;
+  }
+
+  /* عدّاد زوار الموقع — الرقم بيظهر هنا بس، بعد تسجيل الدخول */
   function loadVisits() {
     if (!visitTotalEl) return;
-    api("rpc/admin_visits", { p_password: password }).then(function (data) {
-      var v = data || {};
+    api("rpc/admin_visits", { method: "POST", body: {} }).then(function (v) {
+      v = v || {};
       visitTotalEl.textContent = "زوار الموقع: " + (v.total != null ? v.total : "—");
       if (visitTodayEl) visitTodayEl.textContent = "زوار النهاردة: " + (v.today != null ? v.today : "—");
       if (visitWeekEl) visitWeekEl.textContent = "زوار آخر 7 أيام: " + (v.last7 != null ? v.last7 : "—");
@@ -148,41 +329,9 @@
     });
   }
 
-  function lock() {
-    password = "";
-    sessionStorage.removeItem(STORAGE_KEY);
-    gateCard.hidden = false;
-    listCard.hidden = true;
-    logoutBtn.hidden = true;
-    passwordInput.value = "";
-    listEl.textContent = "";
-  }
-
-  gateForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-    clearGateError();
-    var value = passwordInput.value;
-    if (!value) { showGateError("اكتبي الباسورد الأول."); return; }
-
-    gateBtn.disabled = true;
-    gateBtn.textContent = "بيتم الدخول...";
-
-    api("rpc/admin_bookings", { p_password: value }).then(function () {
-      password = value;
-      sessionStorage.setItem(STORAGE_KEY, value);
-      openList();
-    }).catch(function (err) {
-      if (err.unauthorized) showGateError("الباسورد غلط. جربي تاني.");
-      else showGateError("مش قادر أوصل للحجوزات دلوقتي. جربي تاني بعد شوية.");
-    }).then(function () {
-      gateBtn.disabled = false;
-      gateBtn.textContent = "دخول";
-    });
-  });
-
-  logoutBtn.addEventListener("click", lock);
-
   /* ---------- list ---------- */
+  var ROW_FIELDS = "id,name,phone,preferred_date,preferred_time,reason,status,deposit_state,deposit_paid_at,created_at";
+
   function load() {
     listEl.textContent = "";
     var loading = document.createElement("div");
@@ -190,26 +339,21 @@
     loading.textContent = "بيتم تحميل الحجوزات...";
     listEl.appendChild(loading);
 
-    api("rpc/admin_bookings", { p_password: password }).then(function (rows) {
+    api("bookings?select=" + ROW_FIELDS + "&order=created_at.desc").then(function (rows) {
       return loadShots(rows || []);
     }).catch(function (err) {
-      if (err.unauthorized) {
-        lock();
-        showGateError("الباسورد مش صحيح. اكتبيه تاني.");
-        return;
-      }
+      if (err && err.unauthorized) { handleAuthLoss(); return; }
       listEl.textContent = "";
       var box = document.createElement("div");
       box.className = "empty";
-      box.textContent = "مش قادر أجيب الحجوزات دلوقتي. جربي زرار تحديث.";
+      box.textContent = "مش قادرين نجيب الحجوزات دلوقتي. جربي زرار تحديث.";
       listEl.appendChild(box);
     });
   }
 
-  /* صور التحويل بتيجي من دالة تانية محمية بنفس الباسورد،
-     عشان الصورة متبقاش مكشوفة لأي حد بره اللوحة */
+  /* صور التحويل بتتجاب لوحدها عشان الصفحة متتقلش، وRLS بيمنع أي حد غير الأدمن */
   function loadShots(rows) {
-    return api("rpc/admin_deposit_shots", { p_password: password }).then(function (shots) {
+    return api("bookings?select=id,deposit_image&deposit_image=not.is.null").then(function (shots) {
       var map = {};
       (shots || []).forEach(function (shot) {
         if (shot && shot.id != null && shot.deposit_image) {
@@ -218,12 +362,7 @@
       });
       render(rows, map);
     }).catch(function (err) {
-      if (err && err.unauthorized) {
-        lock();
-        showGateError("الباسورد مش صحيح. اكتبيه تاني.");
-        return;
-      }
-      /* لو الصور وحدها فشلت، الحجوزات تفضل ظاهرة */
+      if (err && err.unauthorized) { handleAuthLoss(); return; }
       render(rows, {});
     });
   }
@@ -256,7 +395,7 @@
   }
 
   function bookingCard(row, shotMap) {
-    var shotSrc = (shotMap && shotMap[String(row.id)]) || row.deposit_image || "";
+    var shotSrc = (shotMap && shotMap[String(row.id)]) || "";
     var card = document.createElement("article");
     card.className = "booking-item" + (row.status === "seen" ? " seen" : "");
 
@@ -361,11 +500,13 @@
     toggle.addEventListener("click", function () {
       var seen = row.status !== "seen";
       toggle.disabled = true;
-      api("rpc/admin_mark_seen", {
-        p_password: password, p_id: row.id, p_seen: seen
+      api("bookings?id=eq." + row.id, {
+        method: "PATCH",
+        body: { status: seen ? "seen" : "new" }
       }).then(function () {
         load();
-      }).catch(function () {
+      }).catch(function (err) {
+        if (err && err.unauthorized) { handleAuthLoss(); return; }
         toggle.disabled = false;
         toggle.textContent = "مش نافع، جربي تاني";
       });
@@ -398,16 +539,15 @@
       clearTimeout(depositTimer);
       depositBtn.disabled = true;
       depositBtn.textContent = "بيتم الحفظ...";
-      api("rpc/admin_set_deposit", {
-        p_password: password, p_id: row.id, p_paid: !paid
+      api("bookings?id=eq." + row.id, {
+        method: "PATCH",
+        body: paid
+          ? { deposit_state: "pending", deposit_paid_at: null }
+          : { deposit_state: "paid", deposit_paid_at: new Date().toISOString() }
       }).then(function () {
         load();
       }).catch(function (err) {
-        if (err.unauthorized) {
-          lock();
-          showGateError("الباسورد مش صحيح. اكتبيه تاني.");
-          return;
-        }
+        if (err && err.unauthorized) { handleAuthLoss(); return; }
         depositBtn.disabled = false;
         depositBtn.textContent = "مش نافع، جربي تاني";
       });
@@ -434,16 +574,10 @@
       clearTimeout(cancelTimer);
       cancel.disabled = true;
       cancel.textContent = "بيتم الإلغاء...";
-      api("rpc/admin_delete_booking", {
-        p_password: password, p_id: row.id
-      }).then(function () {
+      api("bookings?id=eq." + row.id, { method: "DELETE" }).then(function () {
         load();
       }).catch(function (err) {
-        if (err.unauthorized) {
-          lock();
-          showGateError("الباسورد مش صحيح. اكتبيه تاني.");
-          return;
-        }
+        if (err && err.unauthorized) { handleAuthLoss(); return; }
         cancel.disabled = false;
         cancel.textContent = "مش نافع، جربي تاني";
       });
@@ -460,12 +594,17 @@
   });
 
   /* ---------- boot ---------- */
-  var saved = sessionStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    password = saved;
+  loadSession();
+  if (takeTokensFromUrl()) {
     openList();
-  } else {
+  } else if (session) {
+    ensureFresh().then(function () {
+      openList();
+    }).catch(function () {
+      clearSession();
+      if (passwordInput) passwordInput.focus();
+    });
+  } else if (passwordInput) {
     passwordInput.focus();
   }
 })();
-

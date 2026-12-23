@@ -1,0 +1,153 @@
+/* ===== Intro animation (Dr Ghada clinic) ===== */
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+
+#introOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #f1faf7 45%, #e3f4ee 100%);
+  font-family: "Tajawal", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  animation: introFade 0.7s ease 4.55s both;
+}
+#introOverlay.intro-out { animation: none; opacity: 0; transition: opacity .45s ease; }
+
+.intro-inner {
+  position: relative;
+  width: min(88vw, 400px);
+  aspect-ratio: 320 / 360;
+  max-height: 66vh;
+  z-index: 2;
+}
+
+.intro-art { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.intro-halo { animation: introBreathe 3.6s ease-in-out infinite; transform-origin: 160px 176px; }
+.intro-ring { animation: introRing 18s linear infinite; transform-origin: 160px 176px; }
+
+.intro-scene { transform-origin: 160px 200px; }
+.intro-scene-a { animation: introSceneA 4.6s cubic-bezier(.22, .7, .2, 1) both; }
+.intro-scene-b { animation: introSceneB 4.6s cubic-bezier(.22, .7, .2, 1) both; }
+
+.intro-heart { animation: introHeart 2.6s ease-in-out infinite; transform-origin: center; }
+.intro-heart-2 { animation-delay: .7s; }
+.intro-heart-3 { animation-delay: 1.4s; }
+
+.intro-curtain {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 51.5%;
+  z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 16%, rgba(0, 0, 0, .12) 62%, rgba(0, 0, 0, .40) 100%),
+    repeating-linear-gradient(90deg,
+      #0a453f 0px, #0d5850 12px, #11695f 24px, #0d5850 36px,
+      #083b36 48px, #0a453f 58px, #0e5f57 68px, #0a453f 78px);
+  will-change: transform;
+}
+.intro-curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 85% at 50% 38%, rgba(255, 255, 255, .12), rgba(0, 0, 0, .16) 55%, rgba(0, 0, 0, .45) 100%);
+}
+.intro-curtain::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .20), rgba(255, 255, 255, 0));
+}
+.intro-curtain-l::after { right: 0; }
+.intro-curtain-r::after { left: 0; transform: scaleX(-1); }
+.intro-curtain-l {
+  left: 0;
+  box-shadow: 24px 0 60px -30px rgba(0, 0, 0, .6);
+  animation: introCurtainL 2.4s cubic-bezier(.7, .02, .3, 1) 1.7s both;
+}
+.intro-curtain-r {
+  right: 0;
+  box-shadow: -24px 0 60px -30px rgba(0, 0, 0, .6);
+  animation: introCurtainR 2.4s cubic-bezier(.7, .02, .3, 1) 1.7s both;
+}
+
+.intro-skip {
+  position: fixed;
+  inset-inline-end: 16px;
+  top: 16px;
+  z-index: 4;
+  font: 600 14px/1 "Tajawal", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  color: #0b3f3a;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid rgba(15, 118, 110, .28);
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: introSkip 4.9s linear both;
+}
+.intro-skip:hover { background: #fff; }
+.intro-skip:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+
+@keyframes introFade { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+@keyframes introSceneA {
+  0%   { opacity: 0; transform: translateY(10px) scale(.97); }
+  10%  { opacity: 1; transform: none; }
+  55%  { opacity: 1; transform: none; }
+  62%  { opacity: 0; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes introSceneB {
+  0%, 68% { opacity: 0; transform: translateY(12px) scale(.96); }
+  80%     { opacity: 1; transform: none; }
+  100%    { opacity: 1; transform: none; }
+}
+
+@keyframes introCurtainL {
+  0%   { transform: translateX(-101%); }
+  42%  { transform: translateX(0); }
+  58%  { transform: translateX(0); }
+  100% { transform: translateX(-101%); }
+}
+@keyframes introCurtainR {
+  0%   { transform: translateX(101%); }
+  42%  { transform: translateX(0); }
+  58%  { transform: translateX(0); }
+  100% { transform: translateX(101%); }
+}
+
+@keyframes introSkip {
+  0%, 6%   { opacity: 0; }
+  12%      { opacity: 1; }
+  88%      { opacity: 1; }
+  100%     { opacity: 0; }
+}
+
+@keyframes introBreathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.035); }
+}
+
+@keyframes introRing {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes introHeart {
+  0%, 100% { transform: translateY(0) scale(1); opacity: .9; }
+  50%      { transform: translateY(-7px) scale(1.08); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #introOverlay, .intro-scene, .intro-curtain, .intro-skip, .intro-halo, .intro-ring, .intro-heart {
+    animation: none !important;
+  }
+}

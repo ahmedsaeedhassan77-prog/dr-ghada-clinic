@@ -461,6 +461,18 @@
     return null;
   }
 
+  /* رسائل أخطاء السيرفر — نفس التحقق موجود في قاعدة البيانات */
+  var SERVER_MESSAGES = {
+    bad_name: "الاسم مش مقبول. اكتبي الاسم بالكامل من غير رموز.",
+    bad_phone: "رقم الموبايل مش صحيح. لازم يبدأ بـ 01 ويكون 11 رقم.",
+    bad_date: "التاريخ ده مش متاح للحجز. اختاري يوم من الأيام الجاية.",
+    closed_day: "الجمعة إجازة. اختاري يوم من السبت للخميس.",
+    bad_time: "الميعاد ده مش متاح. اختاري ميعاد تاني من المتاح.",
+    bad_reason: "سبب الزيارة طويل أو فيه رموز مش مسموحة.",
+    bad_deposit: "صورة التحويل كبيرة أوي أو مش صورة. جربي صورة تانية.",
+    too_many: "فيه حجوزات كتير بنفس الرقم. كلمي العيادة على " + (cfg.phone || "") + " وهنحجزلك."
+  };
+
   /* ---------- submit ---------- */
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -491,30 +503,37 @@
     submitBtn.disabled = true;
     submitBtn.textContent = "بيتم إرسال الحجز...";
 
-    /* خطوة العربون (50 جنيه) هتتحط هنا قبل الإرسال لما يتحدد شكلها */
-    fetch(cfg.supabaseUrl + "/rest/v1/bookings", {
+    /* الحجز بيتسجل من خلال دالة على السيرفر (create_booking) —
+       التحقق من الاسم والتليفون والملاحظات والمواعيد بيتم هناك كمان،
+       والزائر معندوش صلاحية يقرا أو يعدّل أي حجز. */
+    fetch(cfg.supabaseUrl + "/rest/v1/rpc/create_booking", {
       method: "POST",
       headers: {
         "apikey": cfg.supabaseKey,
         "Authorization": "Bearer " + cfg.supabaseKey,
-        "Content-Type": "application/json",
-        "Prefer": "return=minimal"
+        "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        name: data.name,
-        phone: data.phone.replace(/[\s\-()]/g, ""),
-        preferred_date: data.date,
-        preferred_time: data.time,
-        reason: data.reason || null,
-        deposit_image: shotDataUrl
+        p_name: data.name,
+        p_phone: data.phone.replace(/[\s\-()]/g, ""),
+        p_date: data.date,
+        p_time: data.time,
+        p_reason: data.reason || null,
+        p_deposit_image: shotDataUrl
       })
     }).then(function (res) {
       if (res.status === 409) {
-        var err = new Error("slot taken");
-        err.slotTaken = true;
-        throw err;
+        var taken = new Error("slot taken");
+        taken.slotTaken = true;
+        throw taken;
       }
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          var err = new Error((body && body.message) || ("HTTP " + res.status));
+          err.serverCode = body && body.message;
+          throw err;
+        });
+      }
       takenByDate[data.date] = takenByDate[data.date] || {};
       takenByDate[data.date][data.time] = true;
       showSuccess(data);
@@ -526,6 +545,11 @@
         renderSlots();
         fetchTaken(data.date, true);
         showError("الوقت ده اتحجز من حد تاني قبل ما تأكدي. اختاري وقت تاني من المتاح.");
+      } else if (err && SERVER_MESSAGES[err.serverCode]) {
+        showError(SERVER_MESSAGES[err.serverCode]);
+        if (err.serverCode === "bad_date" || err.serverCode === "bad_time" || err.serverCode === "closed_day") {
+          fetchTaken(data.date, true);
+        }
       } else {
         showError("معلش، الحجز أونلاين مش شغال دلوقتي. كلمي العيادة على " +
           cfg.phone + " وهنحجزلك.");

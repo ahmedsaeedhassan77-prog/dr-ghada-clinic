@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://oaisfdgwrwyloewciuvc.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>د. غادة سيد صلاح | عيادة نساء وتوليد - مركز ببا</title>
 <meta name="description" content="عيادة د. غادة سيد صلاح للنساء والتوليد في مركز ببا، بني سويف. الكشف 250 جنيه، المواعيد من السبت للخميس من 1 م لـ 7 م. احجزي موعدك أونلاين في دقيقة.">
@@ -14,163 +16,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=6">
-<script>document.documentElement.classList.add("js-anim");</script>
+<script src="boot.js?v=1"></script>
 <!-- Intro animation styles -->
-<style>
-/* ===== Intro animation (Dr Ghada clinic) ===== */
-html.intro-lock, html.intro-lock body { overflow: hidden; }
-
-#introOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #f1faf7 45%, #e3f4ee 100%);
-  font-family: "Tajawal", "IBM Plex Sans Arabic", Tahoma, sans-serif;
-  overflow: hidden;
-  overscroll-behavior: none;
-  touch-action: none;
-  animation: introFade 0.7s ease 4.55s both;
-}
-#introOverlay.intro-out { animation: none; opacity: 0; transition: opacity .45s ease; }
-
-.intro-inner {
-  position: relative;
-  width: min(88vw, 400px);
-  aspect-ratio: 320 / 360;
-  max-height: 66vh;
-  z-index: 2;
-}
-
-.intro-art { display: block; width: 100%; height: 100%; overflow: visible; }
-
-.intro-halo { animation: introBreathe 3.6s ease-in-out infinite; transform-origin: 160px 176px; }
-.intro-ring { animation: introRing 18s linear infinite; transform-origin: 160px 176px; }
-
-.intro-scene { transform-origin: 160px 200px; }
-.intro-scene-a { animation: introSceneA 4.6s cubic-bezier(.22, .7, .2, 1) both; }
-.intro-scene-b { animation: introSceneB 4.6s cubic-bezier(.22, .7, .2, 1) both; }
-
-.intro-heart { animation: introHeart 2.6s ease-in-out infinite; transform-origin: center; }
-.intro-heart-2 { animation-delay: .7s; }
-.intro-heart-3 { animation-delay: 1.4s; }
-
-.intro-curtain {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 51.5%;
-  z-index: 3;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 16%, rgba(0, 0, 0, .12) 62%, rgba(0, 0, 0, .40) 100%),
-    repeating-linear-gradient(90deg,
-      #0a453f 0px, #0d5850 12px, #11695f 24px, #0d5850 36px,
-      #083b36 48px, #0a453f 58px, #0e5f57 68px, #0a453f 78px);
-  will-change: transform;
-}
-.intro-curtain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(130% 85% at 50% 38%, rgba(255, 255, 255, .12), rgba(0, 0, 0, .16) 55%, rgba(0, 0, 0, .45) 100%);
-}
-.intro-curtain::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 24px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .20), rgba(255, 255, 255, 0));
-}
-.intro-curtain-l::after { right: 0; }
-.intro-curtain-r::after { left: 0; transform: scaleX(-1); }
-.intro-curtain-l {
-  left: 0;
-  box-shadow: 24px 0 60px -30px rgba(0, 0, 0, .6);
-  animation: introCurtainL 2.4s cubic-bezier(.7, .02, .3, 1) 1.7s both;
-}
-.intro-curtain-r {
-  right: 0;
-  box-shadow: -24px 0 60px -30px rgba(0, 0, 0, .6);
-  animation: introCurtainR 2.4s cubic-bezier(.7, .02, .3, 1) 1.7s both;
-}
-
-.intro-skip {
-  position: fixed;
-  inset-inline-end: 16px;
-  top: 16px;
-  z-index: 4;
-  font: 600 14px/1 "Tajawal", "IBM Plex Sans Arabic", Tahoma, sans-serif;
-  color: #0b3f3a;
-  background: rgba(255, 255, 255, .78);
-  border: 1px solid rgba(15, 118, 110, .28);
-  border-radius: 999px;
-  padding: 9px 16px;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: introSkip 4.9s linear both;
-}
-.intro-skip:hover { background: #fff; }
-.intro-skip:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
-
-@keyframes introFade { 0% { opacity: 1; } 100% { opacity: 0; } }
-
-@keyframes introSceneA {
-  0%   { opacity: 0; transform: translateY(10px) scale(.97); }
-  10%  { opacity: 1; transform: none; }
-  55%  { opacity: 1; transform: none; }
-  62%  { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-
-@keyframes introSceneB {
-  0%, 68% { opacity: 0; transform: translateY(12px) scale(.96); }
-  80%     { opacity: 1; transform: none; }
-  100%    { opacity: 1; transform: none; }
-}
-
-@keyframes introCurtainL {
-  0%   { transform: translateX(-101%); }
-  42%  { transform: translateX(0); }
-  58%  { transform: translateX(0); }
-  100% { transform: translateX(-101%); }
-}
-@keyframes introCurtainR {
-  0%   { transform: translateX(101%); }
-  42%  { transform: translateX(0); }
-  58%  { transform: translateX(0); }
-  100% { transform: translateX(101%); }
-}
-
-@keyframes introSkip {
-  0%, 6%   { opacity: 0; }
-  12%      { opacity: 1; }
-  88%      { opacity: 1; }
-  100%     { opacity: 0; }
-}
-
-@keyframes introBreathe {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.035); }
-}
-
-@keyframes introRing {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes introHeart {
-  0%, 100% { transform: translateY(0) scale(1); opacity: .9; }
-  50%      { transform: translateY(-7px) scale(1.08); opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #introOverlay, .intro-scene, .intro-curtain, .intro-skip, .intro-halo, .intro-ring, .intro-heart {
-    animation: none !important;
-  }
-}
-</style>
+<link rel="stylesheet" href="intro.css?v=1">
 </head>
 <body>
 <!-- Intro animation -->
@@ -253,26 +101,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   <button type="button" class="intro-skip">تخطي المقدمة</button>
 </div>
 
-<script>
-(function () {
-  var KEY = "ghada-intro-seen";
-  var o = document.getElementById("introOverlay");
-  if (!o) return;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var seen = false;
-  try { seen = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
-  if (seen || reduce) {
-    if (o.parentNode) o.parentNode.removeChild(o);
-    return;
-  }
-  try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
-  document.documentElement.classList.add("intro-lock");
-  window.__introShown = true;
-  setTimeout(function () {
-    document.documentElement.classList.remove("intro-lock");
-  }, 8000);
-})();
-</script>
+<script src="intro.js?v=1"></script>
 <a class="skip-link" href="#booking">روحي على الحجز</a>
 <div class="page-glow" aria-hidden="true"></div>
 
@@ -623,113 +452,12 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   <div class="noscript">الحجز أونلاين محتاج تشغيل الجافاسكريبت في المتصفح. ممكن تحجزي بالتليفون: <a href="tel:+201203294647">01203294647</a></div>
 </noscript>
 
-<script src="config.js?v=5"></script>
-<script src="app.js?v=6"></script>
-<script>
-(function () {
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle("is-stuck", window.scrollY > 8);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
+<script src="config.js?v=6"></script>
+<script src="app.js?v=7"></script>
+<script src="site.js?v=1"></script>
 
-  var items = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if (!items.length) return;
 
-  function show(el) { el.classList.add("in"); }
 
-  function revealVisible() {
-    var vh = window.innerHeight || 800;
-    items.forEach(function (el) {
-      if (el.classList.contains("in")) return;
-      var box = el.getBoundingClientRect();
-      if (box.top < vh * 0.95 && box.bottom > 0) show(el);
-    });
-  }
-
-  if (!("IntersectionObserver" in window)) {
-    items.forEach(show);
-    return;
-  }
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
-    });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-
-  items.forEach(function (el) { io.observe(el); });
-  window.addEventListener("load", revealVisible);
-  setTimeout(revealVisible, 900);
-})();
-</script>
-<script>
-(function () {
-  var o = document.getElementById("introOverlay");
-  if (!o || !window.__introShown) {
-    document.documentElement.classList.remove("intro-lock");
-    return;
-  }
-  var closed = false;
-  function finish() {
-    if (closed) return;
-    closed = true;
-    document.documentElement.classList.remove("intro-lock");
-    o.classList.add("intro-out");
-    setTimeout(function () {
-      if (o.parentNode) o.parentNode.removeChild(o);
-    }, 500);
-  }
-  var timer = setTimeout(finish, 5150);
-  var skip = o.querySelector(".intro-skip");
-  if (skip) {
-    skip.addEventListener("click", function () {
-      clearTimeout(timer);
-      finish();
-    });
-  }
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      clearTimeout(timer);
-      finish();
-    }
-  });
-})();
-</script>
-
-<script>
-/* عداد الزوار: بيسجل زيارة واحدة لكل جلسة، والرقم بيظهر في لوحة الحجوزات بس */
-(function () {
-  try {
-    var cfg = window.CLINIC_CONFIG;
-    if (!cfg || !cfg.supabaseUrl || !cfg.supabaseKey) return;
-    if (/bot|crawl|spider|headless|preview|monitor|slurp|facebookexternalhit/i.test(navigator.userAgent || "")) return;
-    var id = sessionStorage.getItem("ghadaVisitId");
-    if (!id) {
-      id = (window.crypto && window.crypto.randomUUID)
-        ? window.crypto.randomUUID()
-        : "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
-      sessionStorage.setItem("ghadaVisitId", id);
-    }
-    if (sessionStorage.getItem("ghadaVisitLogged")) return;
-    fetch(cfg.supabaseUrl + "/rest/v1/rpc/track_visit", {
-      method: "POST",
-      headers: {
-        "apikey": cfg.supabaseKey,
-        "Authorization": "Bearer " + cfg.supabaseKey,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ p_id: id }),
-      keepalive: true
-    }).then(function (res) {
-      if (res && res.ok) sessionStorage.setItem("ghadaVisitLogged", "1");
-    }).catch(function () {});
-  } catch (e) {}
-})();
-</script>
 </body>
 </html>
 

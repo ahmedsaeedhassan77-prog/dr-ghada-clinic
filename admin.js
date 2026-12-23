@@ -4,6 +4,7 @@
   var cfg = window.CLINIC_CONFIG || {};
   var SESSION_KEY = "ghadaClinicSession";
   var session = null;
+  var recovered = false;
 
   /* منع تضمين الصفحة جوه iframe على موقع تاني (GitHub Pages مبيسمحش بهيدرز) */
   try {
@@ -35,6 +36,14 @@
   var visitTodayEl = el("visitToday");
   var visitWeekEl = el("visitWeek");
   var logoutBtn = el("logoutBtn");
+  var pwBtn = el("pwBtn");
+  var pwCard = el("pwCard");
+  var pwForm = el("pwForm");
+  var pwError = el("pwError");
+  var pwNote = el("pwNote");
+  var pwSave = el("pwSave");
+  var newPass = el("newPass");
+  var newPass2 = el("newPass2");
 
   /* عارض صورة التحويل بالحجم الكامل */
   var shotLightbox = el("shotLightbox");
@@ -204,6 +213,11 @@
     gateCard.hidden = true;
     listCard.hidden = false;
     logoutBtn.hidden = false;
+    if (pwBtn) pwBtn.hidden = false;
+    if (recovered && pwCard) {
+      pwCard.hidden = false;
+      if (pwNote) pwNote.textContent = "دخولك بالرابط نجح. حطي باسورد جديد عشان تقدري تدخلي بيه بعد كده.";
+    }
     clearGateError();
     load();
     loadVisits();
@@ -214,6 +228,8 @@
     gateCard.hidden = false;
     listCard.hidden = true;
     logoutBtn.hidden = true;
+    if (pwBtn) pwBtn.hidden = true;
+    if (pwCard) pwCard.hidden = true;
     if (passwordInput) passwordInput.value = "";
     listEl.textContent = "";
   }
@@ -273,6 +289,63 @@
     });
   }
 
+  /* تعيين باسورد للدخول السريع — الباسورد بيتبعت لـ Supabase مباشرة، مش بيعدي على أي سيرفر تاني */
+  function showPwError(message) {
+    pwError.textContent = message;
+    pwError.classList.add("show");
+  }
+
+  if (pwBtn) {
+    pwBtn.addEventListener("click", function () {
+      pwCard.hidden = !pwCard.hidden;
+      pwError.classList.remove("show");
+      if (pwNote) pwNote.textContent = "";
+      if (!pwCard.hidden && newPass) newPass.focus();
+    });
+  }
+
+  if (pwForm) {
+    pwForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      pwError.classList.remove("show");
+      if (pwNote) pwNote.textContent = "";
+      var p1 = newPass.value || "";
+      var p2 = newPass2.value || "";
+      if (p1.length < 8) { showPwError("الباسورد لازم 8 حروف أو أرقام على الأقل."); return; }
+      if (p1 !== p2) { showPwError("الباسوردين مش زي بعض."); return; }
+      pwSave.disabled = true;
+      pwSave.textContent = "بيتم الحفظ...";
+      ensureFresh().then(function (s) {
+        return fetch(authUrl("/user"), {
+          method: "PUT",
+          headers: {
+            "apikey": cfg.supabaseKey,
+            "Authorization": "Bearer " + s.access_token,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ password: p1 })
+        }).then(function (res) {
+          if (!res.ok) {
+            return res.json().catch(function () { return {}; }).then(function (body) {
+              var err = new Error(body.msg || body.error_description || ("HTTP " + res.status));
+              err.status = res.status;
+              throw err;
+            });
+          }
+          newPass.value = "";
+          newPass2.value = "";
+          if (pwNote) pwNote.textContent = "تم حفظ الباسورد. تقدرى تدخلي بيه من غير رابط إيميل.";
+        });
+      }).catch(function (err) {
+        if (err && err.status === 422) showPwError("الباسورد ضعيف أو مش مقبول. جربي باسورد أقوى.");
+        else showPwError("مش قادرين نحفظ الباسورد دلوقتي. جربي تاني.");
+      }).then(function () {
+        pwSave.disabled = false;
+        pwSave.textContent = "حفظ الباسورد";
+      });
+    });
+  }
+
   logoutBtn.addEventListener("click", function () {
     var token = session && session.access_token;
     if (token) {
@@ -303,6 +376,7 @@
       return false;
     }
     if (params.access_token && params.refresh_token) {
+      recovered = params.type === "recovery";
       saveSession({
         access_token: params.access_token,
         refresh_token: params.refresh_token,

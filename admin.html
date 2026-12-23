@@ -25,6 +25,7 @@
         <small>د. غادة سيد صلاح</small>
       </span>
     </a>
+    <button class="btn btn-ghost btn-sm" id="pwBtn" type="button" hidden>الباسورد</button>
     <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button" hidden>خروج</button>
   </div>
 </header>
@@ -49,6 +50,24 @@
       </form>
       <p class="gate-hint">أول مرة أو نسيتي الباسورد؟ <button type="button" class="link-btn" id="magicBtn">ابعتلي رابط دخول على الإيميل</button></p>
       <p class="gate-note" id="gateNote" role="status"></p>
+    </section>
+
+    <section class="admin-card" id="pwCard" hidden>
+      <h2>تعيين باسورد للدخول</h2>
+      <p>بعد ما تعيّني باسورد، تقدرى تدخلي بالإيميل والباسورد على طول من غير رابط إيميل.</p>
+      <form class="gate-form" id="pwForm">
+        <div id="pwError" class="gate-error" role="alert"></div>
+        <div class="field">
+          <label for="newPass">الباسورد الجديد</label>
+          <input id="newPass" type="password" autocomplete="new-password" dir="ltr" minlength="8">
+        </div>
+        <div class="field">
+          <label for="newPass2">تأكيد الباسورد</label>
+          <input id="newPass2" type="password" autocomplete="new-password" dir="ltr" minlength="8">
+        </div>
+        <button class="btn btn-primary btn-block" id="pwSave" type="submit">حفظ الباسورد</button>
+      </form>
+      <p class="gate-note" id="pwNote" role="status"></p>
     </section>
 
     <section class="admin-card" id="listCard" hidden>
@@ -80,6 +99,6 @@
 </div>
 
 <script src="config.js?v=6"></script>
-<script src="admin.js?v=8"></script>
+<script src="admin.js?v=9"></script>
 </body>
 </html>

@@ -2,8 +2,8 @@
 window.CLINIC_CONFIG = {
   supabaseUrl: "https://oaisfdgwrwyloewciuvc.supabase.co",
   supabaseKey: "sb_publishable_ZNulhXb4CqTaLxN2AQEC2Q_0YGGyPtA",
-  phone: "01203294647",
-  phoneIntl: "+201203294647",
+  phone: "01271317617",
+  phoneIntl: "+201271317617",
   clinicName: "د. غادة سيد صلاح",
   address: "مركز ببا، بني سويف",
 
@@ -14,5 +14,5 @@ window.CLINIC_CONFIG = {
 
   // عربون الحجز (فودافون كاش) — الرقم والمبلغ من هنا وبس
   depositAmount: 50,
-  depositVodafone: "01203294647"
+  depositVodafone: "01271317617"
 };

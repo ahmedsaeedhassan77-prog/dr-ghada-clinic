@@ -2,130 +2,57 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://oaisfdgwrwyloewciuvc.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://oaisfdgwrwyloewciuvc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'">
+<meta http-equiv="X-Frame-Options" content="DENY">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>د. غادة سيد صلاح | عيادة نساء وتوليد - مركز ببا</title>
 <meta name="description" content="عيادة د. غادة سيد صلاح للنساء والتوليد في مركز ببا، بني سويف. الكشف 250 جنيه، المواعيد من السبت للخميس من 1 م لـ 7 م. احجزي موعدك أونلاين في دقيقة.">
-<meta name="theme-color" content="#0b3f3a">
+<meta name="theme-color" content="#07141b">
 <meta property="og:title" content="د. غادة سيد صلاح | عيادة نساء وتوليد">
 <meta property="og:description" content="رعاية لصحة المرأة في كل مرحلة — مركز ببا، بني سويف. الكشف 250 جنيه.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-family='Tahoma,Arial' font-size='32' font-weight='bold' fill='white' text-anchor='middle'%3E%D8%BA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230e7a68'/%3E%3Ctext x='32' y='45' font-family='Tahoma,Arial' font-size='30' font-weight='bold' fill='white' text-anchor='middle'%3E%D8%BA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
-<script src="boot.js?v=1"></script>
-<!-- Intro animation styles -->
-<link rel="stylesheet" href="intro.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=1">
+<link rel="stylesheet" href="clinic.css?v=2">
 </head>
 <body>
-<!-- Intro animation -->
-<div id="introOverlay" role="presentation">
-  <div class="intro-inner">
-    <svg class="intro-art" viewBox="0 0 320 360" role="img" aria-label="رسم توضيحي: سيدة حامل، ثم أم تحتضن طفلها">
-      <defs>
-        <radialGradient id="introGlow" cx="50%" cy="45%" r="62%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="58%" stop-color="#e9f7f2"/>
-          <stop offset="100%" stop-color="#d3ece3" stop-opacity=".55"/>
-        </radialGradient>
-        <linearGradient id="introDress" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#12807a"/>
-          <stop offset="100%" stop-color="#083f3a"/>
-        </linearGradient>
-        <linearGradient id="introBlanket" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f8c3cd"/>
-          <stop offset="100%" stop-color="#e07f92"/>
-        </linearGradient>
-      </defs>
 
-      <circle class="intro-halo" cx="160" cy="178" r="122" fill="url(#introGlow)"/>
-      <circle class="intro-ring" cx="160" cy="178" r="138" fill="none" stroke="#0f766e" stroke-opacity=".16" stroke-dasharray="2 11" stroke-width="2"/>
-
-      <!-- Scene 1: pregnant -->
-      <g class="intro-scene intro-scene-a">
-        <ellipse cx="168" cy="312" rx="58" ry="8" fill="#0f766e" opacity=".10"/>
-        <path d="M151 248 C150 268 150 288 151 304 L162 304 C163 286 162 266 161 248 Z" fill="#c8a08c"/>
-        <path d="M178 248 C177 266 177 286 178 304 L189 304 C190 288 189 268 188 248 Z" fill="#c8a08c"/>
-        <ellipse cx="155" cy="307" rx="9" ry="4.5" fill="#0b4a45"/>
-        <ellipse cx="184" cy="307" rx="9" ry="4.5" fill="#0b4a45"/>
-        <path fill="url(#introDress)" d="M138 252 C138 236 137 226 139 214 C130 208 128 196 130 184 C132 168 134 154 138 144 C141 134 145 128 152 125 L164 125 C172 131 177 142 179 153 C190 165 202 179 206 196 C210 212 204 226 199 238 C197 244 196 248 196 252 Z"/>
-        <path d="M206 194 C212 206 208 218 201 226" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="6" stroke-linecap="round"/>
-        <path d="M165 131 C180 145 190 166 194 184" fill="none" stroke="#e3b494" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="196" cy="190" r="6" fill="#e3b494"/>
-        <path d="M150 102 h13 v28 h-13 z" fill="#e3b494"/>
-        <circle cx="154" cy="88" r="23" fill="#5a3f34"/>
-        <circle cx="132" cy="80" r="12" fill="#5a3f34"/>
-        <path d="M150 68 C163 67 172 77 173 88 C174 90 177 94 176 97 C175 100 172 100 171 101 C170 106 166 111 159 112 C149 113 141 104 140 92 C139 79 142 70 150 68 Z" fill="#eec3a4"/>
-        <path d="M148 68 C157 64 167 68 171 76 C164 71 154 70 148 74 C143 77 141 82 141 88 C138 80 141 72 148 68 Z" fill="#5a3f34"/>
-        <path d="M159 85 C161 82 166 82 169 85" fill="none" stroke="#7a5344" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M161 89 C163 91 166 91 168 89" fill="none" stroke="#7a5344" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M167 99 C168.5 100.5 170.5 100 171.5 98.5" fill="none" stroke="#b5715d" stroke-width="1.6" stroke-linecap="round"/>
-        <g transform="translate(236 118)"><path class="intro-heart" d="M0 4 C-1 1 -5 0 -7 2 C-9 4 -8 8 -4 11 L0 14 L4 11 C8 8 9 4 7 2 C5 0 1 1 0 4 Z" fill="#e8899b" opacity=".85"/></g>
-        <g transform="translate(252 152) scale(.72)"><path class="intro-heart intro-heart-2" d="M0 4 C-1 1 -5 0 -7 2 C-9 4 -8 8 -4 11 L0 14 L4 11 C8 8 9 4 7 2 C5 0 1 1 0 4 Z" fill="#e8899b" opacity=".6"/></g>
-      </g>
-
-      <!-- Scene 2: mother with newborn -->
-      <g class="intro-scene intro-scene-b">
-        <ellipse cx="168" cy="312" rx="58" ry="8" fill="#0f766e" opacity=".10"/>
-        <path d="M151 248 C150 268 150 288 151 304 L162 304 C163 286 162 266 161 248 Z" fill="#c8a08c"/>
-        <path d="M178 248 C177 266 177 286 178 304 L189 304 C190 288 189 268 188 248 Z" fill="#c8a08c"/>
-        <ellipse cx="155" cy="307" rx="9" ry="4.5" fill="#0b4a45"/>
-        <ellipse cx="184" cy="307" rx="9" ry="4.5" fill="#0b4a45"/>
-        <path fill="url(#introDress)" d="M138 252 C138 236 137 226 139 214 C130 208 128 196 130 184 C132 168 134 154 138 144 C141 134 145 128 152 125 L164 125 C172 131 177 142 179 153 C188 165 197 178 200 194 C203 210 198 224 194 236 C192 243 191 248 191 252 Z"/>
-        <path d="M166 131 C182 148 190 172 192 196" fill="none" stroke="#e3b494" stroke-width="10" stroke-linecap="round"/>
-        <ellipse cx="196" cy="203" rx="18" ry="14" fill="url(#introBlanket)" transform="rotate(28 196 203)"/>
-        <path d="M184 196 C192 202 202 203 208 198" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="192" cy="180" r="10.5" fill="#f2c9ab"/>
-        <path d="M182 178 C183 171 189 168 194 169 C199 170 201 174 201 177 C196 174 186 173 182 178 Z" fill="#6b4a3a"/>
-        <path d="M187 181 C188.5 182.5 191 182.5 192.5 181" fill="none" stroke="#8a6350" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M185 186 C186.5 187.5 188.5 187 189.5 185.5" fill="none" stroke="#b5715d" stroke-width="1.3" stroke-linecap="round"/>
-        <circle cx="199" cy="206" r="6" fill="#e3b494"/>
-        <path d="M149 104 h13 v26 h-13 z" fill="#e3b494"/>
-        <circle cx="153" cy="90" r="23" fill="#5a3f34"/>
-        <circle cx="131" cy="82" r="12" fill="#5a3f34"/>
-        <path d="M149 70 C162 69 171 79 172 90 C173 92 176 96 175 99 C174 102 171 102 170 103 C169 108 165 113 158 114 C148 115 140 106 139 94 C138 81 141 72 149 70 Z" fill="#eec3a4" transform="rotate(7 155 94)"/>
-        <path d="M147 70 C156 66 166 70 170 78 C163 73 153 72 147 76 C142 79 140 84 140 90 C137 82 140 74 147 70 Z" fill="#5a3f34" transform="rotate(7 155 94)"/>
-        <path d="M158 91 C160 94 165 94 168 91" fill="none" stroke="#7a5344" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M166 101 C167.5 102.5 169.5 102 170.5 100.5" fill="none" stroke="#b5715d" stroke-width="1.6" stroke-linecap="round"/>
-        <g transform="translate(238 114)"><path class="intro-heart" d="M0 4 C-1 1 -5 0 -7 2 C-9 4 -8 8 -4 11 L0 14 L4 11 C8 8 9 4 7 2 C5 0 1 1 0 4 Z" fill="#e8899b" opacity=".9"/></g>
-        <g transform="translate(254 148) scale(.7)"><path class="intro-heart intro-heart-2" d="M0 4 C-1 1 -5 0 -7 2 C-9 4 -8 8 -4 11 L0 14 L4 11 C8 8 9 4 7 2 C5 0 1 1 0 4 Z" fill="#e8899b" opacity=".65"/></g>
-        <g transform="translate(226 90) scale(.6)"><path class="intro-heart intro-heart-3" d="M0 4 C-1 1 -5 0 -7 2 C-9 4 -8 8 -4 11 L0 14 L4 11 C8 8 9 4 7 2 C5 0 1 1 0 4 Z" fill="#e8899b" opacity=".5"/></g>
-      </g>
-    </svg>
-  </div>
-  <div class="intro-curtain intro-curtain-l" aria-hidden="true"></div>
-  <div class="intro-curtain intro-curtain-r" aria-hidden="true"></div>
-  <button type="button" class="intro-skip">تخطي المقدمة</button>
-</div>
-
-<script src="intro.js?v=1"></script>
-<a class="skip-link" href="#booking">روحي على الحجز</a>
-<div class="page-glow" aria-hidden="true"></div>
-
-<header class="site-header">
+<header class="site-header" id="header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="د. غادة سيد صلاح - الصفحة الرئيسية">
-      <span class="brand-mark" aria-hidden="true">غ</span>
+    <a class="brand" href="#top" aria-label="عيادة د. غادة سيد صلاح · الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27s-9-5.4-9-12a5.4 5.4 0 0 1 9-3.8A5.4 5.4 0 0 1 25 15c0 6.6-9 12-9 12Z"/><path d="M16 13.6v5.2M13.4 16.2h5.2"/></svg>
+      </span>
       <span class="brand-text">
-        <strong>د. غادة سيد صلاح</strong>
-        <small>نساء وتوليد · مركز ببا</small>
+        <b>د. غادة سيد صلاح</b>
+        <small>نساء وتوليد</small>
       </span>
     </a>
-    <nav class="nav" aria-label="روابط الموقع">
+
+    <nav class="nav" id="nav" aria-label="أقسام الموقع">
+      <a href="#about">تعريف</a>
       <a href="#services">الخدمات</a>
-      <a href="#hours">المواعيد</a>
-      <a href="#pricing">الأسعار</a>
+      <a href="#why">ليه العيادة</a>
+      <a href="#hours">الموقع والمواعيد</a>
       <a href="#booking">الحجز</a>
     </nav>
+
     <div class="header-cta">
-      <a class="btn btn-ghost btn-sm only-wide" href="tel:+201203294647">
+      <a class="btn btn-ghost btn-sm only-wide" href="tel:+201271317617">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.6 4-1.9 1.3a12 12 0 0 0 5.7 5.7l1.3-1.9 4 1.6v2.2a2.2 2.2 0 0 1-2.4 2.2A16.5 16.5 0 0 1 4.4 5.9 2.2 2.2 0 0 1 6.6 3.5Z"/></svg>
-        0120 329 4647
+        <span dir="ltr">0127 131 7617</span>
       </a>
-      <a class="btn btn-primary btn-sm" href="#booking">احجزي موعدك</a>
+      <a class="btn btn-primary btn-sm btn-hdr" href="#booking">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M9.5 15.5l2 2 3.5-3.5"/></svg>
+        <span class="btn-label">احجزي موعدك</span>
+      </a>
+      <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </header>
@@ -133,118 +60,174 @@
 <main id="top">
 
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+      <span class="grid-lines"></span>
+    </div>
+
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="dot" aria-hidden="true"></span> عيادة نساء وتوليد · مركز ببا</span>
-        <h1>د. غادة سيد صلاح</h1>
+        <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> عيادة نساء وتوليد · مركز ببا</span>
+        <h1>رعاية لصحة المرأة<br><span class="grad">في كل مرحلة</span> من أول زيارة.</h1>
         <p class="hero-lead">
-          رعاية لصحة المرأة في كل مرحلة: متابعة الحمل، الولادة، والفحوصات الدورية،
+          متابعة الحمل، الولادة، والفحوصات الدورية،
           في مواعيد مناسبة ومن غير انتظار طويل.
         </p>
+
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#booking">احجزي موعدك</a>
-          <a class="btn btn-soft btn-lg" href="tel:+201203294647">
+          <a class="btn btn-primary btn-lg" href="#booking">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M9.5 15.5l2 2 3.5-3.5"/></svg>
+            احجزي موعدك
+          </a>
+          <a class="btn btn-soft btn-lg" href="tel:+201271317617">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.6 4-1.9 1.3a12 12 0 0 0 5.7 5.7l1.3-1.9 4 1.6v2.2a2.2 2.2 0 0 1-2.4 2.2A16.5 16.5 0 0 1 4.4 5.9 2.2 2.2 0 0 1 6.6 3.5Z"/></svg>
             اتكلمي مع العيادة
           </a>
         </div>
+
         <ul class="hero-facts">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V5.5a2 2 0 0 1 2-2h6.7l8.3 8.3a2 2 0 0 1 0 2.8l-6.2 6.2a2 2 0 0 1-2.8 0l-8-8.6Z"/><circle cx="8.2" cy="8.2" r="1.3"/></svg>
-            <span><b>250 جنيه</b><small>سعر الكشف</small></span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-            <span><b>السبت – الخميس</b><small>من 1 م لـ 7 م</small></span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            <span><b>مركز ببا</b><small>بني سويف</small></span>
-          </li>
+          <li><b>250 جنيه</b><small>سعر الكشف</small></li>
+          <li><b>السبت – الخميس</b><small>من 1 م لـ 7 م</small></li>
+          <li><b>مركز ببا</b><small>بني سويف</small></li>
         </ul>
       </div>
 
-      <div class="hero-visual">
-        <div class="portrait-card">
-          <div class="mesh" aria-hidden="true"></div>
-          <span class="monogram" aria-hidden="true">
-            <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" aria-hidden="true">
-              <circle cx="120" cy="120" r="98" stroke-opacity=".45"/>
-              <circle cx="120" cy="120" r="74" stroke-opacity=".3" stroke-dasharray="4 11"/>
-              <path d="M30 120h38l15-33 23 68 19-35h85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85"/>
-            </svg>
-          </span>
-          <span class="float-chip">جميع خدمات النساء والتوليد</span>
-          <div class="glass-card">
-            <div>
-              <span>سعر الكشف</span>
-              <strong>250 <em>جنيه</em></strong>
-            </div>
-            <div class="glass-sep" aria-hidden="true"></div>
-            <div>
-              <span>مواعيد العيادة</span>
-              <strong>1 م – 7 م</strong>
-            </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-card">
+          <div class="visual-glow"></div>
+          <svg class="vital" viewBox="0 0 420 420" fill="none">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#34e0b4" stop-opacity=".9"/>
+                <stop offset="100%" stop-color="#0d7c6b" stop-opacity=".15"/>
+              </linearGradient>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#34e0b4" stop-opacity="0"/>
+                <stop offset="35%" stop-color="#7ff0cf"/>
+                <stop offset="100%" stop-color="#ffffff"/>
+              </linearGradient>
+            </defs>
+            <circle cx="210" cy="210" r="176" stroke="url(#ringGrad)" stroke-width="1.4" stroke-dasharray="2 9" class="spin-slow"/>
+            <circle cx="210" cy="210" r="136" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+            <circle cx="210" cy="210" r="96" stroke="rgba(255,255,255,.09)" stroke-width="1" stroke-dasharray="3 12"/>
+            <path d="M74 210h44l18-46 30 96 26-66 20 30h124" stroke="url(#lineGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="beat"/>
+          </svg>
+
+          <div class="chip chip-top">
+            <span class="chip-k">الكشف</span>
+            <b>250 <em>جنيه</em></b>
+          </div>
+          <div class="chip chip-mid">
+            <span class="chip-k">الحجز</span>
+            <b>أونلاين في دقيقة</b>
+          </div>
+          <div class="chip chip-bot">
+            <span class="chip-k">المتابعة</span>
+            <b>خطوة بخطوة معاكي</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap hero-strip">
+      <div class="strip-item"><span>الخدمات</span><b>نساء وتوليد</b></div>
+      <div class="strip-item"><span>الكشف</span><b>250 جنيه</b></div>
+      <div class="strip-item"><span>المواعيد</span><b>من 1 م لـ 7 م</b></div>
+      <div class="strip-item"><span>الأيام</span><b>السبت – الخميس</b></div>
+      <div class="strip-item"><span>العنوان</span><b>مركز ببا، بني سويف</b></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-card reveal">
+        <div class="monogram" aria-hidden="true">غ</div>
+        <h3>د. غادة سيد صلاح</h3>
+        <p class="about-role">عيادة نساء وتوليد · مركز ببا</p>
+        <ul class="creds">
+          <li>متابعة الحمل والولادة</li>
+          <li>الأمراض النسائية والفحص الدوري</li>
+          <li>اضطرابات الدورة وتنظيم الأسرة</li>
+          <li>تأخر الحمل وسن اليأس</li>
+        </ul>
+        <p class="about-note">المواعيد من السبت للخميس، من 1 م لـ 7 م.</p>
+      </div>
+
+      <div class="about-copy">
+        <span class="kicker reveal">تعريف</span>
+        <h2 class="reveal">رعاية لصحة المرأة في كل مرحلة.</h2>
+        <p class="reveal">
+          من متابعة الحمل والولادة، للفحوصات الدورية والأمراض النسائية،
+          العيادة بتستقبلك في مركز ببا في مواعيد مناسبة ومن غير انتظار طويل.
+        </p>
+        <p class="reveal">
+          بتسجلي موعدك أونلاين، وتختاري اليوم والوقت اللي يناسبك، وطلبك بيوصل للعيادة على طول.
+        </p>
+        <div class="about-points">
+          <div class="point reveal">
+            <span class="point-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+            </span>
+            <div><b>مواعيد من غير انتظار</b><p>كل ميعاد 30 دقيقة، والميعاد الواحد لشخص واحد بس.</p></div>
+          </div>
+          <div class="point reveal">
+            <span class="point-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h7l4 4v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M9 12h6M9 16h4"/></svg>
+            </span>
+            <div><b>متابعة خطوة بخطوة</b><p>من أول زيارة لحد المتابعة بعد الولادة.</p></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="facts-strip" aria-label="معلومات سريعة">
-    <div class="wrap facts-grid">
-      <div class="fact"><span>الكشف</span><b>250 جنيه</b></div>
-      <div class="fact"><span>المواعيد</span><b>1 م – 7 م</b></div>
-      <div class="fact"><span>الأيام</span><b>السبت – الخميس</b></div>
-      <div class="fact"><span>العنوان</span><b>مركز ببا، بني سويف</b></div>
-    </div>
-  </section>
-
-  <section class="section" id="services">
+  <section class="section section-soft" id="services">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="kicker">الخدمات</span>
         <h2>كل خدمات النساء والتوليد في مكان واحد</h2>
         <p>من أول زيارة لحد المتابعة بعد الولادة، بخطة واضحة ومتابعة معاكي خطوة بخطوة.</p>
       </div>
+
       <div class="services-grid">
         <article class="service reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6a4.6 4.6 0 0 0-7.9-2.4L12 7.2l-.9-1a4.6 4.6 0 0 0-7.9 2.4c0 5 8.8 10.2 8.8 10.2s8.8-5.2 8.8-10.2Z"/></svg></span>
+          <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a4.6 4.6 0 0 0-7.9-2.4L12 7.2l-.9-1a4.6 4.6 0 0 0-7.9 2.4c0 5 8.8 10.2 8.8 10.2s8.8-5.2 8.8-10.2Z"/></svg></span>
           <h3>متابعة الحمل</h3>
           <p>متابعة الحمل شهر بشهر والاطمئنان على صحة الأم والجنين.</p>
         </article>
         <article class="service reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>
+          <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>
           <h3>الولادة</h3>
           <p>رعاية قبل الولادة، ومتابعة بعدها لحد ما تعدي فترة النفاس.</p>
         </article>
         <article class="service reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
           <h3>الأمراض النسائية</h3>
           <p>تشخيص وعلاج الالتهابات والمشاكل النسائية المتكررة.</p>
         </article>
         <article class="service reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg></span>
+          <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg></span>
           <h3>اضطرابات الدورة</h3>
           <p>مشاكل الدورة الشهرية والآلام المصاحبة ليها.</p>
         </article>
         <article class="service reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M17 5.5a3 3 0 0 1 0 5.6"/><path d="M18.5 15.5c1.6.8 2.5 2.3 2.5 4.5"/></svg></span>
+          <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M17 5.5a3 3 0 0 1 0 5.6"/><path d="M18.5 15.5c1.6.8 2.5 2.3 2.5 4.5"/></svg></span>
           <h3>تنظيم الأسرة</h3>
           <p>اختيار الوسيلة المناسبة والمتابعة عليها.</p>
         </article>
         <article class="service reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.4 5.5 9.3a5.5 5.5 0 1 1-11 0c0-2.9 2.5-5.7 5.5-9.3Z"/></svg></span>
+          <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3 3.6 5.5 6.4 5.5 9.3a5.5 5.5 0 1 1-11 0c0-2.9 2.5-5.7 5.5-9.3Z"/></svg></span>
           <h3>تأخر الحمل</h3>
           <p>تقييم أسباب تأخر الحمل وخطة المتابعة.</p>
         </article>
         <article class="service reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg></span>
+          <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg></span>
           <h3>الفحص الدوري</h3>
           <p>فحص دوري واطمئنان على صحة المرأة في كل مرحلة.</p>
         </article>
         <article class="service reveal">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span>
+          <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span>
           <h3>سن اليأس</h3>
           <p>متابعة أعراض سن اليأس والاطمئنان على صحة العظام.</p>
         </article>
@@ -252,34 +235,102 @@
     </div>
   </section>
 
-  <section class="section section-dark" id="hours">
+  <section class="section section-dark" id="why">
+    <div class="wrap why-grid">
+      <div class="why-copy">
+        <span class="kicker light reveal">ليه العيادة</span>
+        <h2 class="reveal">الفرق مش في الكلام،<br>الفرق في المتابعة.</h2>
+        <p class="reveal">بتعرفي بالظبط إيه اللي بيحصل، وإيه اللي محتاجة تعمليه بعد كده.</p>
+
+        <ol class="why-list">
+          <li class="reveal">
+            <span class="num">01</span>
+            <div><b>مواعيد محجوزة مقدمًا</b><p>تختاري اليوم والوقت من المتاح، فمفيش انتظار طويل في العيادة.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="num">02</span>
+            <div><b>خطة واضحة</b><p>بتعرفي الخطوة الجاية والتحاليل المطلوبة قبل ما تمشي.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="num">03</span>
+            <div><b>متابعة بعد الزيارة</b><p>لو حصلت أي حاجة بعد الكشف، كلمي العيادة في مواعيد العمل.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="num">04</span>
+            <div><b>حجز أونلاين</b><p>طلبك بيوصل للعيادة على طول، ولو محتاجة تغيير مكالمة واحدة وخلاص.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="why-visual reveal" aria-hidden="true">
+        <div class="stat-card">
+          <span class="stat-label">سعر الكشف</span>
+          <b class="stat-big">250<em>جنيه</em></b>
+          <span class="stat-sub">والتحاليل حسب اللي الدكتورة تطلبه</span>
+        </div>
+        <div class="stat-card small">
+          <span class="stat-label">مواعيد العيادة</span>
+          <b>من 1 م لـ 7 م</b>
+          <span class="stat-sub">السبت للخميس</span>
+        </div>
+        <div class="stat-card small">
+          <span class="stat-label">الحجز</span>
+          <b>أونلاين</b>
+          <span class="stat-sub">تختاري اليوم والوقت</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="hours">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="kicker">المواعيد والعنوان</span>
-        <h2>تعالي في الوقت اللي يناسبك</h2>
+        <span class="kicker">الموقع والمواعيد</span>
+        <h2>إمتى تلاقي العيادة، وفين</h2>
         <p>العيادة في مركز ببا، بني سويف. المواعيد من 1 م لـ 7 م، من السبت للخميس.</p>
       </div>
-      <div class="dark-grid">
-        <div class="dark-card reveal" id="pricing">
-          <span class="dark-label">سعر الكشف</span>
-          <div class="price-big">250 <em>جنيه</em></div>
-          <p class="dark-note">
-            للاستفسار عن أسعار باقي الخدمات، كلمي العيادة على
-            <a href="tel:+201203294647" dir="ltr">0120 329 4647</a>.
-          </p>
-          <a class="btn btn-light" href="tel:+201203294647">اتصال بالعيادة</a>
+
+      <div class="place-grid">
+        <div class="map-card reveal">
+          <div class="map-canvas" id="clinicMap" role="application" aria-label="خريطة تفاعلية لموقع العيادة في مركز ببا، بني سويف. تقدر تزوم وتسحب."></div>
+          <noscript>
+            <img class="map-img" src="map.jpg" alt="خريطة توضح موقع مركز ببا، بني سويف" width="1280" height="720">
+          </noscript>
+          <div class="map-badge">
+            <span class="map-badge-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            </span>
+            <span class="map-badge-txt">
+              <b>عيادة د. غادة سيد صلاح</b>
+              <small>مركز ببا، بني سويف</small>
+            </span>
+          </div>
+          <p class="map-hint" id="mapHint">اضغط على الخريطة للزوم والتحريك</p>
         </div>
 
-        <div class="dark-card reveal">
-          <span class="dark-label">مواعيد العمل</span>
+        <aside class="place-info reveal">
+          <h3>العنوان</h3>
+          <p class="address">ببا، بني سويف</p>
+
+          <h3 class="mt">مواعيد العمل</h3>
           <ul class="hours-list">
-            <li><span>السبت – الخميس</span><b>1 م – 7 م</b></li>
+            <li><span>السبت – الخميس</span><b>من 1 م لـ 7 م</b></li>
             <li><span>الجمعة</span><b class="off">إجازة</b></li>
           </ul>
-          <span class="dark-label mt">العنوان</span>
-          <p class="dark-note">مركز ببا، بني سويف<br>العيادة داخل المركز</p>
-          <a class="btn btn-light" href="#booking">احجزي موعدك</a>
-        </div>
+          <p class="hours-note">الكشف 250 جنيه. للحجز اختاري اليوم والوقت من المواعيد المتاحة أونلاين.</p>
+
+          <div class="map-actions">
+            <a class="btn btn-primary" href="#booking">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M9.5 15.5l2 2 3.5-3.5"/></svg>
+              احجزي موعدك
+            </a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=28.9200432%2C30.9819576" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              افتح في جوجل ماب
+            </a>
+          </div>
+          <p class="map-note">محتاجة وصف للوصول؟ كلمي العيادة على <span dir="ltr">0127 131 7617</span>.</p>
+        </aside>
       </div>
     </div>
   </section>
@@ -348,7 +399,7 @@
                 </span>
                 <div>
                   <strong>عربون الحجز <span id="depositAmount">50</span> جنيه</strong>
-                  <span>بيتحوّل فودافون كاش على <a id="depositNumber" href="tel:+201203294647" dir="ltr">0120 329 4647</a></span>
+                  <span>بيتحوّل فودافون كاش على <a id="depositNumber" href="tel:+201271317617" dir="ltr"><span dir="ltr">0127 131 7617</span></a></span>
                 </div>
               </div>
               <p>الميعاد بيتحفظ باسمك أول ما تبعتي الطلب، وبيتأكد نهائي بعد ما العيادة تستلم التحويل. لو التحويل مجاش، الميعاد بيرجع متاح لغيرك.</p>
@@ -396,7 +447,7 @@
             <p class="deposit-note" id="successDeposit"></p>
             <div class="summary" id="successSummary"></div>
             <div class="success-actions">
-              <a class="btn btn-soft" href="tel:+201203294647">اتصال بالعيادة</a>
+              <a class="btn btn-soft" href="tel:+201271317617">اتصال بالعيادة</a>
               <button class="btn btn-ghost" id="againBtn" type="button">حجز تاني</button>
             </div>
           </div>
@@ -411,53 +462,104 @@
           </ul>
           <div class="aside-divider" aria-hidden="true"></div>
           <p class="aside-note">العيادة شغالة السبت للخميس، من 1 م لـ 7 م.<br>الجمعة إجازة.</p>
-          <a class="btn btn-soft btn-block" href="tel:+201203294647">0120 329 4647</a>
+          <a class="btn btn-soft btn-block" href="tel:+201271317617"><span dir="ltr">0127 131 7617</span></a>
         </aside>
       </div>
     </div>
   </section>
+
+  <section class="section section-soft" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="section-head reveal">
+        <span class="kicker">أسئلة شائعة</span>
+        <h2>اللي بتسألي عنه</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq reveal">
+          <summary>أحجز إزاي؟</summary>
+          <p>اختاري اليوم والوقت من المواعيد المتاحة، سجلي اسمك ورقم موبايلك، وابعتي صورة تحويل العربون. طلبك بيوصل للعيادة على طول.</p>
+        </details>
+        <details class="faq reveal">
+          <summary>الكشف بكام؟</summary>
+          <p>الكشف 250 جنيه. للاستفسار عن أسعار باقي الخدمات، كلمي العيادة على <span dir="ltr">0127 131 7617</span>.</p>
+        </details>
+        <details class="faq reveal">
+          <summary>في عربون؟ وبكام؟</summary>
+          <p>أيوه، عربون الحجز 50 جنيه فودافون كاش على <span dir="ltr">0127 131 7617</span>، وبتصوري سكرين شوت التحويل وترفعيه مع الحجز. الميعاد بيتأكد نهائي بعد ما العيادة تستلم التحويل.</p>
+        </details>
+        <details class="faq reveal">
+          <summary>لو محتاجة أغيّر الميعاد؟</summary>
+          <p>كلمي العيادة على الرقم وقوليلنا، وبنحدد معاكي ميعاد تاني في أقرب وقت متاح.</p>
+        </details>
+        <details class="faq reveal">
+          <summary>مواعيد العيادة إمتى؟</summary>
+          <p>من السبت للخميس، من 1 م لـ 7 م، والجمعة إجازة. كل ميعاد 30 دقيقة، والميعاد الواحد لشخص واحد بس.</p>
+        </details>
+        <details class="faq reveal">
+          <summary>العيادة فين بالظبط؟</summary>
+          <p>مركز ببا، بني سويف. الخريطة فوق بتوضح المكان، وتقدري تفتحي الاتجاهات على جوجل ماب بزرار واحد.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="wrap">
+      <div class="cta-panel reveal">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <h2>جاهزة تحجزي؟ اختاري ميعادك.</h2>
+        <p>سجلي بياناتك واختاري اليوم والوقت، وطلبك هيوصل للعيادة على طول.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="#booking">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M9.5 15.5l2 2 3.5-3.5"/></svg>
+            احجزي موعدك
+          </a>
+          <a class="btn btn-light" href="tel:+201271317617" dir="ltr"><span dir="ltr">0127 131 7617</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
+  <div class="wrap footer-inner">
     <div class="footer-brand">
-      <span class="brand-mark" aria-hidden="true">غ</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27s-9-5.4-9-12a5.4 5.4 0 0 1 9-3.8A5.4 5.4 0 0 1 25 15c0 6.6-9 12-9 12Z"/><path d="M16 13.6v5.2M13.4 16.2h5.2"/></svg>
+      </span>
       <div>
-        <strong>د. غادة سيد صلاح</strong>
-        <p>عيادة نساء وتوليد — مركز ببا، بني سويف</p>
+        <b>عيادة د. غادة سيد صلاح</b>
+        <small>نساء وتوليد · مركز ببا، بني سويف</small>
       </div>
     </div>
-    <div class="footer-col">
-      <h4>التواصل</h4>
-      <a href="tel:+201203294647" dir="ltr">0120 329 4647</a>
+    <p class="footer-demo">
+      <strong>المواعيد:</strong> السبت – الخميس، من 1 م لـ 7 م. الجمعة إجازة. الكشف 250 جنيه.
+    </p>
+    <div class="footer-links">
+      <a href="#booking">احجزي موعدك</a>
+      <a href="tel:+201271317617" dir="ltr"><span dir="ltr">0127 131 7617</span></a>
+      <a href="admin.html">لوحة الحجوزات</a>
+      <a href="#top">فوق</a>
     </div>
-    <div class="footer-col">
-      <h4>المواعيد</h4>
-      <p>السبت – الخميس: 1 م – 7 م</p>
-      <p>الجمعة: إجازة</p>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> عيادة د. غادة سيد صلاح</span>
-    <a href="admin.html">لوحة الحجوزات</a>
+    <p class="footer-credit">AMS · تصميم وتطوير مواقع · <span id="year">2026</span></p>
   </div>
 </footer>
 
 <div class="mobile-bar">
   <a class="btn btn-primary" href="#booking">احجزي موعدك</a>
-  <a class="btn btn-ghost" href="tel:+201203294647">اتصال</a>
+  <a class="btn btn-ghost" href="tel:+201271317617">اتصال</a>
 </div>
 
 <noscript>
-  <div class="noscript">الحجز أونلاين محتاج تشغيل الجافاسكريبت في المتصفح. ممكن تحجزي بالتليفون: <a href="tel:+201203294647">01203294647</a></div>
+  <div class="noscript">الحجز أونلاين محتاج تشغيل الجافاسكريبت في المتصفح. ممكن تحجزي بالتليفون: <a href="tel:+201271317617"><span dir="ltr">0127 131 7617</span></a></div>
 </noscript>
 
-<script src="config.js?v=6"></script>
-<script src="app.js?v=7"></script>
-<script src="site.js?v=1"></script>
-
-
-
+<script src="config.js?v=1"></script>
+<script src="app.js?v=8"></script>
+<script src="site.js?v=2"></script>
+<script src="vendor/leaflet/leaflet.js?v=1"></script>
+<script src="ui.js?v=2"></script>
 </body>
 </html>
-

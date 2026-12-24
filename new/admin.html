@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://oaisfdgwrwyloewciuvc.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجوزات العيادة | د. غادة سيد صلاح</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b3f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-family='Tahoma,Arial' font-size='32' font-weight='bold' fill='white' text-anchor='middle'%3E%D8%BA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body class="admin-body">
+
+<header class="admin-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">غ</span>
+      <span class="brand-text">
+        <strong>حجوزات العيادة</strong>
+        <small>د. غادة سيد صلاح</small>
+      </span>
+    </a>
+    <button class="btn btn-ghost btn-sm" id="pwBtn" type="button" hidden>الباسورد</button>
+    <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div class="wrap">
+
+    <section class="admin-card gate-card" id="gateCard">
+      <h1>دخول العيادة</h1>
+      <p>لوحة الحجوزات محمية بتسجيل دخول. ادخلي بإيميل العيادة والباسورد.</p>
+      <form class="gate-form" id="gateForm">
+        <div id="gateError" class="gate-error" role="alert"></div>
+        <div class="field">
+          <label for="email">الإيميل</label>
+          <input id="email" type="email" autocomplete="username" dir="ltr" required>
+        </div>
+        <div class="field">
+          <label for="password">الباسورد</label>
+          <input id="password" type="password" autocomplete="current-password" dir="ltr">
+        </div>
+        <button class="btn btn-primary btn-block" id="gateBtn" type="submit">دخول</button>
+      </form>
+      <p class="gate-hint">أول مرة أو نسيتي الباسورد؟ <button type="button" class="link-btn" id="magicBtn">ابعتلي رابط دخول على الإيميل</button></p>
+      <p class="gate-note" id="gateNote" role="status"></p>
+    </section>
+
+    <section class="admin-card" id="pwCard" hidden>
+      <h2>تعيين باسورد للدخول</h2>
+      <p>بعد ما تعيّني باسورد، تقدرى تدخلي بالإيميل والباسورد على طول من غير رابط إيميل.</p>
+      <form class="gate-form" id="pwForm">
+        <div id="pwError" class="gate-error" role="alert"></div>
+        <div class="field">
+          <label for="newPass">الباسورد الجديد</label>
+          <input id="newPass" type="password" autocomplete="new-password" dir="ltr" minlength="8">
+        </div>
+        <div class="field">
+          <label for="newPass2">تأكيد الباسورد</label>
+          <input id="newPass2" type="password" autocomplete="new-password" dir="ltr" minlength="8">
+        </div>
+        <button class="btn btn-primary btn-block" id="pwSave" type="submit">حفظ الباسورد</button>
+      </form>
+      <p class="gate-note" id="pwNote" role="status"></p>
+    </section>
+
+    <section class="admin-card" id="listCard" hidden>
+      <div class="admin-toolbar">
+        <div class="counts">
+          <span class="count-pill" id="newCount">جديد: 0</span>
+          <span class="count-pill ghost" id="totalCount">الإجمالي: 0</span>
+          <span class="count-pill warn" id="depositCount">عربون مستني: 0</span>
+        </div>
+        <button class="btn btn-soft btn-sm" id="refreshBtn" type="button">تحديث</button>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="counts">
+          <span class="count-pill" id="visitTotal">زوار الموقع: —</span>
+          <span class="count-pill ghost" id="visitToday">زوار النهاردة: —</span>
+          <span class="count-pill ghost" id="visitWeek">زوار آخر 7 أيام: —</span>
+        </div>
+      </div>
+      <div id="list"></div>
+    </section>
+
+  </div>
+</main>
+
+<div class="shot-lightbox" id="shotLightbox" hidden>
+  <button class="shot-close" id="shotClose" type="button" aria-label="إغلاق">×</button>
+  <img id="shotFull" alt="صورة تحويل العربون">
+</div>
+
+<script src="config.js?v=6"></script>
+<script src="admin.js?v=9"></script>
+</body>
+</html>

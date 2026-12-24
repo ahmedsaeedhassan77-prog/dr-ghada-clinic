@@ -1,5 +1,7 @@
 /* AMS — Doctor demo site (2026 look) */
 
+[hidden] { display: none !important; }
+
 *,
 *::before,
 *::after { box-sizing: border-box; }

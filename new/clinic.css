@@ -1361,3 +1361,32 @@ html.is-framed body { visibility: hidden; }
   .section[id] { scroll-margin-top: 84px; }
   .upload-file b { max-width: 42vw; }
 }
+
+/* ---------- preview lock (صفحة المعاينة فقط) ---------- */
+.preview-lock {
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: var(--radius);
+  background: #f4faf8;
+  border: 1px dashed rgba(14, 122, 104, .38);
+}
+.preview-lock-ico {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #d5f1e8;
+  color: var(--teal);
+}
+.preview-lock-ico svg { width: 26px; height: 26px; }
+.preview-lock h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.preview-lock p {
+  font-size: .95rem;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 46ch;
+  margin: 0 auto;
+}
+.preview-lock-note { margin-top: 14px !important; font-weight: 700; color: var(--teal) !important; }
